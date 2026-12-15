@@ -37,7 +37,7 @@ async function api(path,options={}){
 }
 function startSession(){authorized=true;$('#screenLogin').hidden=true;$('#dashboard').hidden=false;clearData();resize();clearInterval(timer);timer=setInterval(refresh,30000);refresh()}
 function initMap(){
- if(map)return;map=L.map('leafMap',{crs:L.CRS.Simple,minZoom:-3,maxZoom:2,zoomSnap:.25,zoomControl:false,attributionControl:false,scrollWheelZoom:false});
+ if(map)return;map=L.map('leafMap',{crs:L.CRS.Simple,minZoom:-3,maxZoom:2,zoomSnap:.25,zoomControl:false,attributionControl:false,scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});
  L.imageOverlay('/assets/screen-map.svg',[[0,0],[760,1000]],{alt:'原创虚构辖区，城关与西屏演示片区，无真实人员位置'}).addTo(map);markers=L.layerGroup().addTo(map);resetMap();
 }
 function resetMap(){map?.fitBounds([[0,0],[760,1000]],{padding:[12,12],animate:false})}
@@ -111,7 +111,7 @@ document.addEventListener('keydown',e=>{const dialog=$$('.dm-mask').find(el=>el.
 $('#dmPrev').addEventListener('click',()=>{if(page>1){page--;loadDetails()}});$('#dmNext').addEventListener('click',()=>{page++;loadDetails()});
 $('#mapFeed').addEventListener('click',e=>{const el=e.target.closest('[data-alert]');if(!el||!snapshot)return;selectedAlert=el.dataset.alert;const point=snapshot.map.points.find(p=>p.alert_ids.some(id=>String(id)===selectedAlert));selectedRegion=point?String(point.id):null;highlightRegion();if(point){const marker=pointMarkers.get(String(point.id));if(marker)map.panTo(marker.getLatLng())}showDialog('#dmMask');detailMode='feed';paintAlert();paintFeed()});
 $$('.basic-panel,.business-column,.map-area').forEach(el=>['tl','tr','bl','br'].forEach(p=>el.insertAdjacentHTML('beforeend',`<i class="crn ${p}"></i>`)));
-function resize(){if(innerWidth>900){const scale=Math.min(innerWidth/1960,innerHeight/1110);$('#dashboard').style.transform=`translate(-50%,-50%) scale(${scale})`}if(authorized){initMap();map.invalidateSize({pan:false});paintCharts()}}
+function resize(){if(innerWidth>900){const scale=Math.min(innerWidth/1960,innerHeight/1110);$('#dashboard').style.transform=`translate(-50%,-50%) scale(${scale})`}if(authorized){initMap();map.invalidateSize({pan:false});resetMap();paintCharts()}}
 resize();addEventListener('resize',resize);function clock(){$('#clock').textContent=date(new Date())}clock();setInterval(clock,1000);
 if(localStorage.getItem(tokenKey)){const version=sessionVersion;api('/api/me').then(response=>{if(version!==sessionVersion)return;const account=response.account||response.data?.account;if(account?.role!=='screen')throw Error('当前账号不是大屏只读账号');startSession()}).catch(error=>{if(version===sessionVersion)endSession(error.message)})}else endSession();
 })();
