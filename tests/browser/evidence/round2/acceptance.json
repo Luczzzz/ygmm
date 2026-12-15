@@ -1,0 +1,113 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T20:44:34.399Z",
+  "baseURL": "https://localhost:18443",
+  "status": "failed",
+  "scenarios": {
+    "A": "failed",
+    "B": "not-run",
+    "C": "not-run",
+    "D": "not-run",
+    "E": "not-run",
+    "F": "not-run",
+    "G": "not-run",
+    "H": "not-run"
+  },
+  "tests": [
+    {
+      "title": "10-main-flow.spec.mjs > A–D: station warning list and direct visit update the same screen after review",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "durationMs": 29644,
+      "steps": [
+        {
+          "title": "Fresh demo baseline: no warnings, pending backlog, visits or officer tasks",
+          "status": "passed",
+          "durationMs": 1509
+        },
+        {
+          "title": "A: county verifies two current-year warnings and dispatches one station list plus one direct visit",
+          "status": "failed",
+          "durationMs": 18157,
+          "error": "TimeoutError: locator.check: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '新增档案', exact: true }).getByRole('checkbox', { name: '防性侵', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"防性侵\" type=\"checkbox\" class=\"el-checkbox__original\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    28 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        }
+      ],
+      "errors": [
+        "TimeoutError: locator.check: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '新增档案', exact: true }).getByRole('checkbox', { name: '防性侵', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"防性侵\" type=\"checkbox\" class=\"el-checkbox__original\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    28 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+      ],
+      "attachments": [
+        {
+          "name": "officer2-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer2-h5-0-09ff2ee91c8f0dcd4f03398cba821a807eaf0ef2.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "station-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/station-admin-0-1552cc9d941b7cab29d72deee4afdc3732e9f2af.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer3-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer3-h5-0-0299d2e8fd6d0181ffbb546f674bc85e1779a92e.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer-h5-0-51b936061b2a81b2857e4d5e737b40f2be71c889.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/screen-screen-0-c3ca0d347518e85d46947760ad63e322b532b385.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/county-admin-0-a411171c0582898b33ab24ff58d662885777c115.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/test-failed-2.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/test-failed-3.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/test-failed-4.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/test-failed-5.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/test-failed-6.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}

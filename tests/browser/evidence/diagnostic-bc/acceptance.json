@@ -1,0 +1,91 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T20:52:18.932Z",
+  "baseURL": "https://localhost:18443",
+  "status": "failed",
+  "scenarios": {
+    "A": "not-run",
+    "B": "not-run",
+    "C": "not-run",
+    "D": "not-run",
+    "E": "not-run",
+    "F": "not-run",
+    "G": "not-run",
+    "H": "not-run"
+  },
+  "tests": [
+    {
+      "title": "continuation.spec.mjs > Diagnostic UI continuation B–D (not a clean A–D acceptance pass)",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "durationMs": 66267,
+      "steps": [],
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: '验收mxp6b92x预警清单' }).filter({ has: getByRole('button', { name: '验收mxp6b92x预警清单', exact: true }) })\nExpected substring: \u001b[32m\"100%\"\u001b[39m\nReceived string:    \u001b[31m\"验收mxp6b92x预警清单2000002\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: '验收mxp6b92x预警清单' }).filter({ has: getByRole('button', { name: '验收mxp6b92x预警清单', exact: true }) }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: '验收mxp6b92x预警清单' }).filter({ has: getByRole('button', { name: '验收mxp6b92x预警清单', exact: true }) })\u001b[22m\n\u001b[2m    23 × locator resolved to <tr class=\"el-table__row\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"验收mxp6b92x预警清单2000002\"\u001b[22m\n"
+      ],
+      "attachments": [
+        {
+          "name": "station-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/attachments/station-admin-0-11ea24f23b7a5a0d9cd621dd6846538c1f60a84a.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/attachments/screen-screen-0-74299a766fad8e93b735999428b67f341ade02b3.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer3-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/attachments/officer3-h5-0-9e50958f9ef0a6d523ae322d95fa903420d5771f.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/attachments/officer-h5-0-744b5c87e53ddb8dc320873c5a8dbcbf472cc8b1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/attachments/county-admin-0-22177838f0438ce335eaca5ea5ab36277ac0a596.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/test-failed-2.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/test-failed-3.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/test-failed-4.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/test-failed-5.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/continuation-Diagnostic-UI-3da49--clean-A–D-acceptance-pass-/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}
