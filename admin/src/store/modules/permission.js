@@ -46,7 +46,7 @@ const usePermissionStore = defineStore(
             const defaultRoutes = filterAsyncRouter(defaultData)
             const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
             asyncRoutes.forEach(route => { router.addRoute(route) })
-            const business = businessRoutes(useUserStore().account?.role)
+            const business = businessRoutes(useUserStore().account?.role, useUserStore().permissions)
             business.forEach(route => router.addRoute(route))
             this.setRoutes(business.concat(rewriteRoutes))
             this.setSidebarRouters(constantRoutes.concat(business, sidebarRoutes))

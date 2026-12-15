@@ -209,7 +209,13 @@
             allow-create
             default-first-option
             placeholder="输入分类后按 Enter，可添加多项" /></el-form-item
-        ><el-form-item label="备注"
+        ><el-form-item v-if="form.id" label="备注操作"
+          ><el-select v-model="form.notes_action" aria-label="备注操作"
+            ><el-option value="preserve" label="保留原备注（默认）" />
+            <el-option value="replace" label="替换备注" />
+            <el-option value="clear" label="清空备注" /></el-select
+          ><p class="section-note">原备注不回显；保留不会修改原文，清空将删除原备注。</p></el-form-item
+        ><el-form-item v-if="!form.id || form.notes_action === 'replace'" label="备注"
           ><el-input
             v-model="form.notes"
             type="textarea"
@@ -255,7 +261,7 @@
               }}
             </p></el-descriptions-item
           ><el-descriptions-item label="备注" :span="2">{{
-            person.notes || "—"
+            person.notes_present ? "已脱敏" : "—"
           }}</el-descriptions-item></el-descriptions
         >
         <h3>授权范围内关联预警（{{ relatedAlerts.length }}）</h3>
@@ -373,6 +379,7 @@ async function edit(id) {
     form.value = p
       ? {
           ...p,
+          notes_action: "preserve",
           topic_categories: Object.fromEntries(
             topics.map((t) => [
               t,
@@ -418,6 +425,11 @@ async function save() {
           ...new Set(f.topics.flatMap((t) => f.topic_categories[t])),
         ],
       };
+    if (f.id && f.notes_action === "replace" && !f.notes?.trim()) {
+      formError.value = "替换备注时请填写内容；如需删除原备注，请选择清空备注";
+      return;
+    }
+    if (f.id && f.notes_action !== "replace") delete payload.notes;
     await api(
       f.id ? idPath("/persons", f.id) : "/persons",
       f.id ? "put" : "post",
@@ -454,8 +466,8 @@ async function detail(id) {
   try {
     person.value = await get(idPath("/persons", id));
     const [a, t] = await Promise.all([
-      allRelated("/alerts", id),
-      allRelated("/tasks", id),
+      useUserStore().permissions.includes("ygmm:alert:read") ? allRelated("/alerts", id) : [],
+      useUserStore().permissions.includes("ygmm:task:read") ? allRelated("/tasks", id) : [],
     ]);
     relatedAlerts.value = a;
     relatedTasks.value = t;

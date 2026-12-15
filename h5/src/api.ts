@@ -60,6 +60,11 @@ export interface Task { id: string; officer_id: string; person_name: string; hom
 export interface Dictionary { options: { kind: string; value: string; label: string }[]; task_types: Record<string, string>; statuses: Record<string, string> }
 export const statusNames: Record<string, string> = { pending_assignment: '待分配', pending_sign: '待签收', pending_feedback: '待反馈', pending_review: '待审核', returned: '已退回', completed: '已办结' }
 export const taskApi = {
+  async lists() {
+    const body = await request<{ id: string; title: string }[]>('/task-lists');
+    if (!Array.isArray(body.data)) throw new Error('所属清单加载失败，请重试');
+    return body.data;
+  },
   async list(params: Record<string, string | number> = {}) {
     const q = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]))
     const body = await request<Task[]>(`/tasks?${q}`)

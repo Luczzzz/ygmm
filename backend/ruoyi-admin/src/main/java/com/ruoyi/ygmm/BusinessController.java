@@ -30,15 +30,15 @@ public class BusinessController {
   else if(parts[0].equals("persons")||parts[0].equals("imports"))grant=get&&!path.contains("template")?"ygmm:person:read":"ygmm:person:write";
   else if(parts[0].equals("alerts")||parts[0].equals("alert-imports"))grant=get&&!path.contains("template")?"ygmm:alert:read":path.endsWith("dispatch")?"ygmm:task:dispatch":"ygmm:alert:write";
   else if(parts[0].equals("tasks")||path.equals("/task-lists"))grant=get?"ygmm:task:read":path.endsWith("assign")||path.endsWith("transfer")?"ygmm:task:assign":path.endsWith("review")?"ygmm:task:review":path.equals("/task-lists")?"ygmm:task:dispatch":"ygmm:task:handle";
-  else if(path.equals("/audit")&&s.role(a,"county_admin"))grant="ygmm:audit:read";
+  else if(path.equals("/audit"))grant="ygmm:audit:read";
   if(grant!=null)s.permission(grant);
   if(path.startsWith("/screen/")){check(get,405,"大屏接口只读");return screen.query(a,parts[1],q);}
   if(path.equals("/departments")&&get){check(s.role(a,"county_admin")||s.role(a,"system_admin"),403,"无权查看组织");return s.departments();}
   if(path.equals("/accounts")&&get){check(s.role(a,"system_admin"),403,"仅系统管理员可管理账号");return s.accounts();}
-  if(path.equals("/audit")&&get){check(s.role(a,"system_admin")||s.role(a,"county_admin"),403,"无审计权限");return s.jdbc.queryForList("select * from yg_audit order by id desc limit 200");}
+  if(path.equals("/audit")&&get){check(s.role(a,"system_admin")||s.role(a,"county_admin"),403,"无审计权限");return s.audits(q);}
   if(path.equals("/persons/template")&&get)return imports.template(a,false,q.getOrDefault("format","xlsx"));
   if(path.equals("/persons")){if(get)return persons.list(a,q);if(post)return persons.save(a,null,data);}
-  if(parts[0].equals("persons")&&parts.length==2){if(get){JSONObject p=persons.read(a,parts[1]);p.put("tasks",tasks.filtered(a,Map.of("person_id",parts[1])).stream().map(t->tasks.output(a,t)).toList());p.put("alerts",alerts.list(a,Map.of("person_id",parts[1],"pageSize","200")).get("rows"));return p;}if(method.equals("PUT"))return persons.save(a,parts[1],data);if(method.equals("DELETE"))return persons.archive(a,parts[1]);}
+  if(parts[0].equals("persons")&&parts.length==2){if(get){JSONObject p=persons.read(a,parts[1]);p.put("tasks",s.hasPermission("ygmm:task:read")?tasks.filtered(a,Map.of("person_id",parts[1])).stream().map(t->tasks.output(a,t)).toList():List.of());p.put("alerts",s.hasPermission("ygmm:alert:read")?alerts.list(a,Map.of("person_id",parts[1],"pageSize","200")).get("rows"):List.of());return p;}if(method.equals("PUT"))return persons.save(a,parts[1],data);if(method.equals("DELETE"))return persons.archive(a,parts[1]);}
   if(path.equals("/imports/persons")&&post)return imports.upload(a,data,false);
   if(parts[0].equals("imports")&&get){s.manager(a);return parts.length==1?s.all("import"):s.get("import",parts[1]);}
   if(path.equals("/dictionaries")&&get){s.business(a);return ok(obj("options",tasks.options(),"task_types",TYPES,"statuses",STATES));}
