@@ -1,0 +1,251 @@
+{
+  "config": {
+    "argv": [
+      "/home/luc078500/.nvm/versions/node/v24.18.0/bin/node",
+      "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/browser/playwright.config.mjs",
+      "--grep",
+      "^G:|^H:|Screen: 24h|Profile protection:|H5: list selector",
+      "--max-failures=1"
+    ],
+    "configFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/playwright.config.mjs",
+    "rootDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.mjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "tests/browser/artifacts/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "tests/browser/artifacts/html",
+          "open": "never"
+        }
+      ],
+      [
+        "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/evidence-reporter.mjs",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "30-screen-resilience.spec.mjs",
+      "file": "30-screen-resilience.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Screen: 24h map/feed and rolling 60m differ; missing integration and offline refresh do not become zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32587,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:01:32.039Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screen-screen-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/30-screen-resilience-Scree-d2238--refresh-do-not-become-zero/attachments/screen-screen-0-8c00ec57b2e5ab9179edc42888c6dfbd281de78d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "489e54745599c40a0287-b040d7ccbc80696b4ce2",
+          "file": "30-screen-resilience.spec.mjs",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs",
+      "file": "40-review-regressions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Profile protection: masked notes survive unrelated edits, explicit clear removes them, manual duplicates never overwrite",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18266,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\nExpected pattern: \u001b[32m/疑似重复档案.*原档案未覆盖/\u001b[39m\nReceived string:  \u001b[31m\"Request failed with status code 409\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m    24 × locator resolved to <div role=\"alert\" class=\"el-alert el-alert--error is-light\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Request failed with status code 409\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\nExpected pattern: \u001b[32m/疑似重复档案.*原档案未覆盖/\u001b[39m\nReceived string:  \u001b[31m\"Request failed with status code 409\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m    24 × locator resolved to <div role=\"alert\" class=\"el-alert el-alert--error is-light\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Request failed with status code 409\"\u001b[22m\n\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/40-review-regressions.spec.mjs:18:160",
+                    "location": {
+                      "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/40-review-regressions.spec.mjs",
+                      "column": 160,
+                      "line": 18
+                    },
+                    "snippet": "  16 |   dialog=await edit();await select(dialog,'备注操作','清空备注');await dialog.getByRole('button',{name:'保存档案',exact:true}).click();await expect(dialog).toBeHidden();\n  17 |   drawer=await detail();await expect(drawer).not.toContainText('已脱敏');await expect(drawer.locator('.el-descriptions__cell').filter({hasText:/^—$/}).last()).toBeVisible();\n> 18 |   dialog=await edit();await field(dialog,'姓名',other);await dialog.getByRole('button',{name:'保存档案',exact:true}).click();await expect(dialog.getByRole('alert')).toContainText(/疑似重复档案.*原档案未覆盖/);await dialog.getByRole('button',{name:'取消',exact:true}).click();\n     |                                                                                                                                                                ^\n  19 |   await page.goto(adminPath('persons'));await expect(row()).toHaveCount(1);await expect(row()).toContainText(`${run}更新虚构片区`);\n  20 |   await page.getByRole('button',{name:'新增档案',exact:true}).click();dialog=page.getByRole('dialog',{name:'新增档案',exact:true});\n  21 |   await field(dialog,'姓名',`  ${name}  `);await select(dialog,'性别','女');await field(dialog,'联系电话','13800009991');await field(dialog,'所在地区','不应覆盖虚构地区');await select(dialog,'责任单位',/城关/);await dialog.locator('label.el-checkbox').filter({hasText:/^防性侵$/}).click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/40-review-regressions.spec.mjs",
+                        "column": 160,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\nExpected pattern: \u001b[32m/疑似重复档案.*原档案未覆盖/\u001b[39m\nReceived string:  \u001b[31m\"Request failed with status code 409\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m    24 × locator resolved to <div role=\"alert\" class=\"el-alert el-alert--error is-light\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Request failed with status code 409\"\u001b[22m\n\n\n  16 |   dialog=await edit();await select(dialog,'备注操作','清空备注');await dialog.getByRole('button',{name:'保存档案',exact:true}).click();await expect(dialog).toBeHidden();\n  17 |   drawer=await detail();await expect(drawer).not.toContainText('已脱敏');await expect(drawer.locator('.el-descriptions__cell').filter({hasText:/^—$/}).last()).toBeVisible();\n> 18 |   dialog=await edit();await field(dialog,'姓名',other);await dialog.getByRole('button',{name:'保存档案',exact:true}).click();await expect(dialog.getByRole('alert')).toContainText(/疑似重复档案.*原档案未覆盖/);await dialog.getByRole('button',{name:'取消',exact:true}).click();\n     |                                                                                                                                                                ^\n  19 |   await page.goto(adminPath('persons'));await expect(row()).toHaveCount(1);await expect(row()).toContainText(`${run}更新虚构片区`);\n  20 |   await page.getByRole('button',{name:'新增档案',exact:true}).click();dialog=page.getByRole('dialog',{name:'新增档案',exact:true});\n  21 |   await field(dialog,'姓名',`  ${name}  `);await select(dialog,'性别','女');await field(dialog,'联系电话','13800009991');await field(dialog,'所在地区','不应覆盖虚构地区');await select(dialog,'责任单位',/城关/);await dialog.locator('label.el-checkbox').filter({hasText:/^防性侵$/}).click();\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/40-review-regressions.spec.mjs:18:160"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:02:04.831Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/attachments/county-admin-0-18de6d19dcfca8a7d3d12e47c850b4ddbb16b569.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/40-review-regressions.spec.mjs",
+                    "column": 160,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e58a87737412340da2a7-b2ccedf42f40c8ad5176",
+          "file": "40-review-regressions.spec.mjs",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "H5: list selector includes the older assigned list beyond the first 200 tasks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e58a87737412340da2a7-af082b385509b4d2c050",
+          "file": "40-review-regressions.spec.mjs",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-15T21:01:31.563Z",
+    "duration": 52104.334,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

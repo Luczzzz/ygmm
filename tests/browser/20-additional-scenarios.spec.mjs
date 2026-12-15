@@ -145,7 +145,7 @@ test('G: transferred task remains in department, old assignee loses access; only
     await station.getByRole('button', { name: '确认转派', exact: true }).click();
     await expect(adminStatus(station, '待签收')).toBeVisible();
     await expect(station.getByText(`原因：${run}虚构排班调整`, { exact: false })).toBeVisible();
-    await old.reload();
+    await old.goto(`/h5/tasks/${late}`);
     await expect(old.getByRole('heading', { name: '任务暂不可查看', exact: true })).toBeVisible();
     await expect(old.getByRole('button', { name: '签收任务', exact: true })).toHaveCount(0);
     await expect.poll(() => Date.now(), { timeout: 50_000, intervals: [1000] }).toBeGreaterThan(new Date(deadline).getTime() + 1000);
@@ -185,9 +185,11 @@ test('H: last-year backlog adds pending only; duplicate and invalid warnings do 
     await county.goto(adminPath('alerts'));
     await select(county, '核查状态', '重复');
     await county.getByRole('button', { name: '查询', exact: true }).click();
+    await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toHaveCount(1);
     await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toContainText('不计入有效预警');
     await select(county, '核查状态', '无效');
     await county.getByRole('button', { name: '查询', exact: true }).click();
+    await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toHaveCount(1);
     await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toContainText('不计入有效预警');
     await county.getByRole('row').filter({ hasText: `${run}跨年档案` }).getByRole('button', { name: '查看详情', exact: true }).click();
     await expect(county.getByRole('dialog', { name: '预警详情与人工核查' })).toContainText('虚构信息核查错误');

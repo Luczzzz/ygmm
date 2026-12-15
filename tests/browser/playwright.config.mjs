@@ -1,4 +1,6 @@
 import { defineConfig } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+const artifact = name => fileURLToPath(new URL(`./artifacts/${name}`, import.meta.url));
 
 export default defineConfig({
   testDir: '.',
@@ -11,8 +13,8 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: [
     ['list'],
-    ['json', { outputFile: 'tests/browser/artifacts/results.json' }],
-    ['html', { outputFolder: 'tests/browser/artifacts/html', open: 'never' }],
+    ['json', { outputFile: artifact('results.json') }],
+    ['html', { outputFolder: artifact('html'), open: 'never' }],
     ['./evidence-reporter.mjs'],
   ],
   use: {

@@ -1,0 +1,66 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T21:02:23.723Z",
+  "baseURL": "https://localhost:18443",
+  "status": "failed",
+  "scenarios": {
+    "A": "not-run",
+    "B": "not-run",
+    "C": "not-run",
+    "D": "not-run",
+    "E": "not-run",
+    "F": "not-run",
+    "G": "not-run",
+    "H": "not-run"
+  },
+  "tests": [
+    {
+      "title": "30-screen-resilience.spec.mjs > Screen: 24h map/feed and rolling 60m differ; missing integration and offline refresh do not become zero",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 32587,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/30-screen-resilience-Scree-d2238--refresh-do-not-become-zero/attachments/screen-screen-0-8c00ec57b2e5ab9179edc42888c6dfbd281de78d.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs > Profile protection: masked notes survive unrelated edits, explicit clear removes them, manual duplicates never overwrite",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "durationMs": 18266,
+      "steps": [],
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\nExpected pattern: \u001b[32m/疑似重复档案.*原档案未覆盖/\u001b[39m\nReceived string:  \u001b[31m\"Request failed with status code 409\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '编辑档案', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m    24 × locator resolved to <div role=\"alert\" class=\"el-alert el-alert--error is-light\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Request failed with status code 409\"\u001b[22m\n"
+      ],
+      "attachments": [
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/attachments/county-admin-0-18de6d19dcfca8a7d3d12e47c850b4ddbb16b569.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}

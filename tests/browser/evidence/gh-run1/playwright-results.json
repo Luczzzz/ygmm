@@ -1,0 +1,276 @@
+{
+  "config": {
+    "argv": [
+      "/home/luc078500/.nvm/versions/node/v24.18.0/bin/node",
+      "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/browser/playwright.config.mjs",
+      "--grep",
+      "G: transferred|H: last-year|H5: list selector",
+      "--max-failures=1"
+    ],
+    "configFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/playwright.config.mjs",
+    "rootDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.mjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/html",
+          "open": "never"
+        }
+      ],
+      [
+        "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/evidence-reporter.mjs",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "20-additional-scenarios.spec.mjs",
+      "file": "20-additional-scenarios.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "G: transferred task remains in department, old assignee loses access; only late first submission is overdue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 51816,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:02:56.515Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "officer3-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/officer3-h5-0-08bbf50120a4d6ba8a04e5cd752ee147dd6e0cce.png"
+                    },
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/county-admin-0-f531d6b547f7ae791c4f5e42b7e0506c72b5bbfb.png"
+                    },
+                    {
+                      "name": "officer-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/officer-h5-0-ef5de06ce038f421a7fcfeb7d3786fbfae5030aa.png"
+                    },
+                    {
+                      "name": "station-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/station-admin-0-6916aa0fdd62df7125c41bd4e16cdddb0402ae98.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92060b213df7528743fd-b5ec0ef63eacaced96b0",
+          "file": "20-additional-scenarios.spec.mjs",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "H: last-year backlog adds pending only; duplicate and invalid warnings do not affect annual metrics",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35650,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' })\nExpected substring: \u001b[32m\"不计入有效预警\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' }) resolved to 4 elements:\n    1) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:00:50 无效 不计入有效预警 未下发 城关派出所（虚构演示） 查看详情' })\n    2) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:01:50 重复 不计入有效预警 未下发 城关派出所（虚构演示） 查看详情' })\n    3) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2025' })\n    4) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:02:48 有效 待处置 未下发 城关派出所（虚构演示） 查看详情' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' })\nExpected substring: \u001b[32m\"不计入有效预警\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' }) resolved to 4 elements:\n    1) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:00:50 无效 不计入有效预警 未下发 城关派出所（虚构演示） 查看详情' })\n    2) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:01:50 重复 不计入有效预警 未下发 城关派出所（虚构演示） 查看详情' })\n    3) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2025' })\n    4) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:02:48 有效 待处置 未下发 城关派出所（虚构演示） 查看详情' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' })\u001b[22m\n\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:188:77\n    at sessionsFor (/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:10:5)\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:172:3",
+                    "location": {
+                      "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs",
+                      "column": 77,
+                      "line": 188
+                    },
+                    "snippet": "  186 |     await select(county, '核查状态', '重复');\n  187 |     await county.getByRole('button', { name: '查询', exact: true }).click();\n> 188 |     await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toContainText('不计入有效预警');\n      |                                                                             ^\n  189 |     await select(county, '核查状态', '无效');\n  190 |     await county.getByRole('button', { name: '查询', exact: true }).click();\n  191 |     await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toContainText('不计入有效预警');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs",
+                        "column": 77,
+                        "line": 188
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' })\nExpected substring: \u001b[32m\"不计入有效预警\"\u001b[39m\nError: strict mode violation: getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' }) resolved to 4 elements:\n    1) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:00:50 无效 不计入有效预警 未下发 城关派出所（虚构演示） 查看详情' })\n    2) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:01:50 重复 不计入有效预警 未下发 城关派出所（虚构演示） 查看详情' })\n    3) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2025' })\n    4) <tr class=\"el-table__row\">…</tr> aka getByRole('row', { name: '选择当前行 验收mxp6udiw跨年档案 防性侵 2026/12/16 05:02:48 有效 待处置 未下发 城关派出所（虚构演示） 查看详情' })\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: '验收mxp6udiw跨年档案' })\u001b[22m\n\n\n  186 |     await select(county, '核查状态', '重复');\n  187 |     await county.getByRole('button', { name: '查询', exact: true }).click();\n> 188 |     await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toContainText('不计入有效预警');\n      |                                                                             ^\n  189 |     await select(county, '核查状态', '无效');\n  190 |     await county.getByRole('button', { name: '查询', exact: true }).click();\n  191 |     await expect(county.getByRole('row').filter({ hasText: `${run}跨年档案` })).toContainText('不计入有效预警');\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:188:77\n    at sessionsFor (/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:10:5)\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:172:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:03:48.485Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/county-admin-0-5222ca419236701065126162529600a5b411cf4d.png"
+                    },
+                    {
+                      "name": "screen-screen-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/screen-screen-0-dcca26d5ce60e013ceeb06f5ec85da6c2a3eb2c4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs",
+                    "column": 77,
+                    "line": 188
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "92060b213df7528743fd-00bc83d7622dbddfdfa1",
+          "file": "20-additional-scenarios.spec.mjs",
+          "line": 167,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs",
+      "file": "40-review-regressions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "H5: list selector includes the older assigned list beyond the first 200 tasks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e58a87737412340da2a7-af082b385509b4d2c050",
+          "file": "40-review-regressions.spec.mjs",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-15T21:02:56.145Z",
+    "duration": 88989.473,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

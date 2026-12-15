@@ -1,0 +1,54 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T21:05:32.067Z",
+  "baseURL": "https://localhost:18443",
+  "status": "passed",
+  "scenarios": {
+    "A": "not-run",
+    "B": "not-run",
+    "C": "not-run",
+    "D": "not-run",
+    "E": "not-run",
+    "F": "not-run",
+    "G": "not-run",
+    "H": "passed"
+  },
+  "tests": [
+    {
+      "title": "20-additional-scenarios.spec.mjs > H: last-year backlog adds pending only; duplicate and invalid warnings do not affect annual metrics",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 36718,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/screen-screen-0-dcca26d5ce60e013ceeb06f5ec85da6c2a3eb2c4.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/county-admin-0-5222ca419236701065126162529600a5b411cf4d.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs > H5: list selector includes the older assigned list beyond the first 200 tasks",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 2774,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "officer2-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-H5-l-37238--beyond-the-first-200-tasks/attachments/officer2-h5-0-3798fa49a7c3b559d156769f836a687a02f3718a.png",
+          "contentType": "image/png"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}
