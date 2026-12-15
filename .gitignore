@@ -3,3 +3,6 @@
 data/*.sqlite3*
 __pycache__/
 *.pyc
+
+# Local deployment secrets
+.env

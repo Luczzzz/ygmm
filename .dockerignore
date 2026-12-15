@@ -1,0 +1,7 @@
+.git
+.worktrees
+.local-demo
+.env
+**/node_modules
+**/__pycache__
+data
