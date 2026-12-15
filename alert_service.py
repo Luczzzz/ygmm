@@ -3,9 +3,12 @@
 Task dispatch uses the shared task service and its unique tasks_main_alert index.
 Verification status stays 'valid'; disposal is derived solely from task completion.
 """
+import base64
+import binascii
 import csv
 import io
 import json
+import alert_xlsx
 from datetime import datetime, timedelta, timezone
 import task_service as tasks
 
@@ -193,27 +196,48 @@ def batch_detail(db,user,bid):
  result=dict(row); result['rows']=json.loads(result.pop('rows_json')); return result
 
 
+def import_rows(data):
+ """Normalize either transport into numbered rows; never evaluate XLSX formulas."""
+ if ('xlsx' in data) == ('csv' in data): raise tasks.TaskError(400,'请仅提供一个 XLSX 或 CSV 文件')
+ if 'xlsx' in data:
+  encoded=data['xlsx']
+  if not isinstance(encoded,str) or not encoded or len(encoded)>1_333_336:
+   raise tasks.TaskError(400,'请上传不超过 1 MB 的 XLSX 文件（Base64 编码）')
+  try:
+   raw=base64.b64decode(encoded,validate=True)
+   return alert_xlsx.parse(raw,COLUMNS)
+  except (ValueError,binascii.Error) as exc: raise tasks.TaskError(400,str(exc) or 'XLSX Base64 编码无效')
+ text=data['csv']
+ if not isinstance(text,str) or not text.strip() or len(text.encode('utf-8'))>1_000_000:
+  raise tasks.TaskError(400,'请上传不超过 1 MB 的 UTF-8 CSV 文件')
+ reader=csv.reader(io.StringIO(text.lstrip('\ufeff')),strict=True)
+ rows=[]
+ try:
+  if next(reader,None)!=COLUMNS: raise tasks.TaskError(400,'CSV 模板列不匹配，请使用固定模板的五列标题')
+  for values in reader:
+   if not values: continue
+   rows.append((reader.line_num,values,'列数不匹配' if len(values)!=len(COLUMNS) else ''))
+   if len(rows)>2000: raise tasks.TaskError(400,'单批最多 2000 行，请分批导入')
+ except csv.Error as exc: raise tasks.TaskError(400,'CSV 格式无效：'+str(exc))
+ return rows
+
+
 def import_alerts(db,user,data):
  manager(user)
- text=data.get('csv')
- if not isinstance(text,str) or not text.strip() or len(text)>1_000_000: raise tasks.TaskError(400,'请上传不超过 1 MB 的 UTF-8 CSV 文件；不支持 XLSX')
- reader=csv.DictReader(io.StringIO(text.lstrip('\ufeff')))
- if reader.fieldnames!=COLUMNS: raise tasks.TaskError(400,'CSV 模板列不匹配，请下载固定 CSV 模板；不支持 XLSX')
+ rows=import_rows(data)
+ if not rows: raise tasks.TaskError(400,'文件没有数据行')
  source=tasks.required(data,'source',200); bid=tasks.identifier('alert-import'); when=tasks.stamp()
  db.execute('INSERT INTO alert_imports VALUES(?,?,?,?,0,0,0,?)',(bid,source,user['id'],when,'[]'))
  reports=[]; created=0
- for row in reader:
-  line=reader.line_num
-  if len(reports)>=2000: raise tasks.TaskError(400,'单批最多 2000 行，请分批导入')
+ for line,values,reason in rows:
   try:
-   if None in row or any(v is None for v in row.values()): raise tasks.TaskError(400,'列数不匹配')
-   entry={k:(v or '').strip() for k,v in row.items()}
+   if reason: raise tasks.TaskError(400,reason)
+   entry={key:value.strip() for key,value in zip(COLUMNS,values)}
    if not entry['来源编号']: raise tasks.TaskError(400,'来源编号必填，用于重复导入核对')
    result=create_alert(db,user,{'source_key':entry['来源编号'],'person_id':entry['档案ID'],'topic':entry['业务专题'],
                              'occurred_at':entry['发生时间'],'description':entry['情况说明']},bid)
    created+=1; reports.append({'line':line,'status':'created','reason':'已导入，待人工核查','alert_id':result['id']})
   except tasks.TaskError as exc: reports.append({'line':line,'status':'skipped','reason':exc.message})
- if not reports: raise tasks.TaskError(400,'CSV 没有数据行')
  db.execute('UPDATE alert_imports SET total=?,created_count=?,skipped_count=?,rows_json=? WHERE id=?',
             (len(reports),created,len(reports)-created,json.dumps(reports,ensure_ascii=False),bid))
  db.execute('INSERT INTO audit(actor_id,action,target_type,target_id,result,created_at) VALUES(?,?,?,?,?,?)',
@@ -236,8 +260,13 @@ def route(db,user,method,path,data=None,query=None):
  if path=='/api/alerts/template' and method=='GET':
   manager(user)
   # Header-only template: downloading/importing it cannot create a hidden fixture.
-  output=io.StringIO(); csv.writer(output).writerow(COLUMNS)
-  return {'code':200,'data':{'filename':'虚构预警导入模板.csv','csv':'\ufeff'+output.getvalue(),'format':'CSV（UTF-8），不支持 XLSX'}}
+  # Retain a CSV variant for existing API consumers.
+  if query.get('format',['xlsx'])[0]=='csv':
+   output=io.StringIO(); csv.writer(output).writerow(COLUMNS)
+   return {'code':200,'data':{'filename':'虚构预警导入模板.csv','csv':'\ufeff'+output.getvalue(),'format':'csv'}}
+  if query.get('format',['xlsx'])[0]!='xlsx': raise tasks.TaskError(400,'模板格式仅支持 xlsx 或 csv')
+  return {'code':200,'data':{'filename':'虚构预警导入模板.xlsx','format':'xlsx','content_type':alert_xlsx.MIME,
+                           'encoding':'base64','xlsx':base64.b64encode(alert_xlsx.template(COLUMNS)).decode('ascii')}}
  parts=path.strip('/').split('/')
  if len(parts)==3 and parts[:2]==['api','alert-imports'] and method=='GET': return {'code':200,'data':batch_detail(db,user,parts[2])}
  if parts[:2]==['api','alerts'] and len(parts) in (3,4):
