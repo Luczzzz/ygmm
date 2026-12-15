@@ -1,0 +1,279 @@
+{
+  "config": {
+    "argv": [
+      "/home/luc078500/.nvm/versions/node/v24.18.0/bin/node",
+      "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/browser/playwright.config.mjs",
+      "--grep",
+      "Profile protection:|System administration:|Account lifecycle:|Embedded permissions:",
+      "--max-failures=1"
+    ],
+    "configFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/playwright.config.mjs",
+    "rootDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.mjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/html",
+          "open": "never"
+        }
+      ],
+      [
+        "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/evidence-reporter.mjs",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "40-review-regressions.spec.mjs",
+      "file": "40-review-regressions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Profile protection: masked notes survive unrelated edits, explicit clear removes them, manual duplicates never overwrite",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12017,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:06:37.230Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/attachments/county-admin-0-18de6d19dcfca8a7d3d12e47c850b4ddbb16b569.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e58a87737412340da2a7-b2ccedf42f40c8ad5176",
+          "file": "40-review-regressions.spec.mjs",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "50-system-administration.spec.mjs",
+      "file": "50-system-administration.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "System administration: ordinary sysadmin manages departments, roles, dictionary and user through real RuoYi pages",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16616,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '添加部门', exact: true }).getByRole('combobox', { name: /上级部门/ })\u001b[22m\n\u001b[2m    - locator resolved to <input readonly value=\"\" type=\"text\" tabindex=\"0\" role=\"combobox\" autocomplete=\"off\" spellcheck=\"false\" id=\"el-id-3544-55\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-activedescendant=\"\" aria-autocomplete=\"none\" aria-controls=\"el-id-3544-46\" class=\"el-select__input is-default\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  27 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '添加部门', exact: true }).getByRole('combobox', { name: /上级部门/ })\u001b[22m\n\u001b[2m    - locator resolved to <input readonly value=\"\" type=\"text\" tabindex=\"0\" role=\"combobox\" autocomplete=\"off\" spellcheck=\"false\" id=\"el-id-3544-55\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-activedescendant=\"\" aria-autocomplete=\"none\" aria-controls=\"el-id-3544-46\" class=\"el-select__input is-default\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  27 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/50-system-administration.spec.mjs:14:52",
+                    "location": {
+                      "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/50-system-administration.spec.mjs",
+                      "column": 52,
+                      "line": 14
+                    },
+                    "snippet": "  12 |   await page.goto(system('dept'));await page.getByRole('button',{name:'新增',exact:true}).first().click();\n  13 |   let dialog=page.getByRole('dialog',{name:'添加部门',exact:true});await field(dialog,'部门名称',dept);\n> 14 |   await dialog.getByRole('combobox',{name:/上级部门/}).click();await page.getByRole('treeitem').filter({hasText:'松阳县公安局（虚构演示）'}).getByText('松阳县公安局（虚构演示）',{exact:true}).click();\n     |                                                    ^\n  15 |   await confirm(dialog);await expect(dialog).toBeHidden();await field(page,'部门名称',dept);await page.getByRole('button',{name:'搜索',exact:true}).click();await expect(page.getByRole('row').filter({hasText:dept})).toHaveCount(1);\n  16 |   await page.goto(system('role'));await page.getByRole('button',{name:'新增',exact:true}).click();dialog=page.getByRole('dialog',{name:'添加角色',exact:true});await field(dialog,'角色名称',role);await dialog.getByPlaceholder('请输入权限字符',{exact:true}).fill(`acceptance_${suffix}`);await confirm(dialog);await expect(dialog).toBeHidden();await field(page,'角色名称',role);await page.getByRole('button',{name:'搜索',exact:true}).click();await expect(page.getByRole('row').filter({hasText:role})).toHaveCount(1);\n  17 |   await page.goto(system('dict'));await page.getByRole('button',{name:'新增',exact:true}).click();dialog=page.getByRole('dialog',{name:'添加字典类型',exact:true});await field(dialog,'字典名称',dict);await dialog.getByPlaceholder('请输入字典类型',{exact:true}).fill(type);await confirm(dialog);await expect(dialog).toBeHidden();await field(page,'字典名称',dict);await page.getByRole('button',{name:'搜索',exact:true}).click();let row=page.getByRole('row').filter({hasText:dict});await expect(row).toHaveCount(1);await row.getByRole('button',{name:'修改',exact:true}).click();dialog=page.getByRole('dialog',{name:'修改字典类型',exact:true});await field(dialog,'字典名称',`${dict}已编辑`);await confirm(dialog);await expect(dialog).toBeHidden();await page.getByRole('button',{name:'搜索',exact:true}).click();await expect(page.getByRole('row').filter({hasText:`${dict}已编辑`})).toHaveCount(1);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/50-system-administration.spec.mjs",
+                        "column": 52,
+                        "line": 14
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '添加部门', exact: true }).getByRole('combobox', { name: /上级部门/ })\u001b[22m\n\u001b[2m    - locator resolved to <input readonly value=\"\" type=\"text\" tabindex=\"0\" role=\"combobox\" autocomplete=\"off\" spellcheck=\"false\" id=\"el-id-3544-55\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-activedescendant=\"\" aria-autocomplete=\"none\" aria-controls=\"el-id-3544-46\" class=\"el-select__input is-default\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  27 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n\n  12 |   await page.goto(system('dept'));await page.getByRole('button',{name:'新增',exact:true}).first().click();\n  13 |   let dialog=page.getByRole('dialog',{name:'添加部门',exact:true});await field(dialog,'部门名称',dept);\n> 14 |   await dialog.getByRole('combobox',{name:/上级部门/}).click();await page.getByRole('treeitem').filter({hasText:'松阳县公安局（虚构演示）'}).getByText('松阳县公安局（虚构演示）',{exact:true}).click();\n     |                                                    ^\n  15 |   await confirm(dialog);await expect(dialog).toBeHidden();await field(page,'部门名称',dept);await page.getByRole('button',{name:'搜索',exact:true}).click();await expect(page.getByRole('row').filter({hasText:dept})).toHaveCount(1);\n  16 |   await page.goto(system('role'));await page.getByRole('button',{name:'新增',exact:true}).click();dialog=page.getByRole('dialog',{name:'添加角色',exact:true});await field(dialog,'角色名称',role);await dialog.getByPlaceholder('请输入权限字符',{exact:true}).fill(`acceptance_${suffix}`);await confirm(dialog);await expect(dialog).toBeHidden();await field(page,'角色名称',role);await page.getByRole('button',{name:'搜索',exact:true}).click();await expect(page.getByRole('row').filter({hasText:role})).toHaveCount(1);\n  17 |   await page.goto(system('dict'));await page.getByRole('button',{name:'新增',exact:true}).click();dialog=page.getByRole('dialog',{name:'添加字典类型',exact:true});await field(dialog,'字典名称',dict);await dialog.getByPlaceholder('请输入字典类型',{exact:true}).fill(type);await confirm(dialog);await expect(dialog).toBeHidden();await field(page,'字典名称',dict);await page.getByRole('button',{name:'搜索',exact:true}).click();let row=page.getByRole('row').filter({hasText:dict});await expect(row).toHaveCount(1);await row.getByRole('button',{name:'修改',exact:true}).click();dialog=page.getByRole('dialog',{name:'修改字典类型',exact:true});await field(dialog,'字典名称',`${dict}已编辑`);await confirm(dialog);await expect(dialog).toBeHidden();await page.getByRole('button',{name:'搜索',exact:true}).click();await expect(page.getByRole('row').filter({hasText:`${dict}已编辑`})).toHaveCount(1);\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/50-system-administration.spec.mjs:14:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:06:49.419Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sysadmin-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/sysadmin-admin-0-a840fae4b68c9a310913c9869a267145e331092a.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/50-system-administration.spec.mjs",
+                    "column": 52,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9fd3b684b1d3b8d4e114-52bedaa62a993404b986",
+          "file": "50-system-administration.spec.mjs",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "Account lifecycle: disposable officer changes password, old login fails, new login works and logout protects details",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9fd3b684b1d3b8d4e114-30509377c6c9a8854a3a",
+          "file": "50-system-administration.spec.mjs",
+          "line": 28,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "60-embedded-permissions.spec.mjs",
+      "file": "60-embedded-permissions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Embedded permissions: person-only and alert-only readers cannot see nested task/alert data; authorized audit is masked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "fcb3327566dd0d67a8f7-3938d1981a584289e90d",
+          "file": "60-embedded-permissions.spec.mjs",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-15T21:06:36.796Z",
+    "duration": 29498.196,
+    "expected": 1,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

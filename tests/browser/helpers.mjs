@@ -38,6 +38,7 @@ export const formItem = (scope, label) => scope.locator('.el-form-item').filter(
 export async function select(scope, label, option) {
   await formItem(scope, label).locator('.el-select__wrapper').click();
   await ownerPage(scope).getByRole('option', { name: option, exact: typeof option === 'string' }).last().click();
+  await formItem(scope, label).getByRole('combobox').press('Escape');
 }
 export async function field(scope, label, value) {
   await formItem(scope, label).locator('input,textarea').first().fill(String(value));

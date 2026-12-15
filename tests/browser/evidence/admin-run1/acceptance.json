@@ -1,0 +1,66 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T21:07:06.338Z",
+  "baseURL": "https://localhost:18443",
+  "status": "failed",
+  "scenarios": {
+    "A": "not-run",
+    "B": "not-run",
+    "C": "not-run",
+    "D": "not-run",
+    "E": "not-run",
+    "F": "not-run",
+    "G": "not-run",
+    "H": "not-run"
+  },
+  "tests": [
+    {
+      "title": "40-review-regressions.spec.mjs > Profile protection: masked notes survive unrelated edits, explicit clear removes them, manual duplicates never overwrite",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 12017,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/attachments/county-admin-0-18de6d19dcfca8a7d3d12e47c850b4ddbb16b569.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "50-system-administration.spec.mjs > System administration: ordinary sysadmin manages departments, roles, dictionary and user through real RuoYi pages",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "durationMs": 16616,
+      "steps": [],
+      "errors": [
+        "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '添加部门', exact: true }).getByRole('combobox', { name: /上级部门/ })\u001b[22m\n\u001b[2m    - locator resolved to <input readonly value=\"\" type=\"text\" tabindex=\"0\" role=\"combobox\" autocomplete=\"off\" spellcheck=\"false\" id=\"el-id-3544-55\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-activedescendant=\"\" aria-autocomplete=\"none\" aria-controls=\"el-id-3544-46\" class=\"el-select__input is-default\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  27 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"el-select__selected-item el-select__placeholder is-transparent\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+      ],
+      "attachments": [
+        {
+          "name": "sysadmin-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/sysadmin-admin-0-a840fae4b68c9a310913c9869a267145e331092a.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}
