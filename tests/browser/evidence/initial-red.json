@@ -1,0 +1,40 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T20:28:07.167Z",
+  "baseURL": "https://localhost:18443",
+  "status": "failed",
+  "tests": [
+    {
+      "title": "00-entrypoints.spec.mjs > admin: deployed HTTPS entry shows demonstration identity and supports refresh",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "durationMs": 407,
+      "errors": [
+        "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:18443/admin/\nCall log:\n\u001b[2m  - navigating to \"https://localhost:18443/admin/\", waiting until \"load\"\u001b[22m\n"
+      ],
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/00-entrypoints-admin-deplo-7ed0b-entity-and-supports-refresh/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/00-entrypoints-admin-deplo-7ed0b-entity-and-supports-refresh/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/00-entrypoints-admin-deplo-7ed0b-entity-and-supports-refresh/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/00-entrypoints-admin-deplo-7ed0b-entity-and-supports-refresh/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}
