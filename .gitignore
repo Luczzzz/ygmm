@@ -1,8 +1,19 @@
-# Local synthetic demo data and browser profiles
-.local-demo/
-data/*.sqlite3*
-__pycache__/
-*.pyc
-
-# Local deployment secrets
+# Local worktrees and generated artifacts
+.worktrees/
+**/node_modules/
+**/dist/
+**/target/
+**/__pycache__/
+*.py[cod]
+data/
+logs/
+*.log
 .env
+.env.local
+.env.*.local
+# Local demo credentials, certificates and browser artifacts
+.local-demo/
+deploy/certs/
+deploy/.env
+test-results/
+playwright-report/
