@@ -1,0 +1,79 @@
+name: ygmm-demo
+services:
+  mysql:
+    image: mysql:8.4.3
+    environment:
+      MYSQL_DATABASE: ygmm
+      MYSQL_USER: ygmm
+      MYSQL_PASSWORD: ${YGMM_DB_PASSWORD:?Run scripts/demo-setup.sh first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run scripts/demo-setup.sh first}
+      TZ: Asia/Shanghai
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backend/sql/ry_20261117.sql:/docker-entrypoint-initdb.d/10-ruoyi.sql:ro
+      - ./backend/sql/quartz.sql:/docker-entrypoint-initdb.d/20-quartz.sql:ro
+      - ./backend/sql/ygmm.sql:/docker-entrypoint-initdb.d/30-ygmm.sql:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u ygmm ygmm -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+    restart: unless-stopped
+  redis:
+    image: redis:7.4.1-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Run scripts/demo-setup.sh first}
+    command: ["sh", "-c", "exec redis-server --appendonly no --requirepass \"$$REDIS_PASSWORD\""]
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    environment:
+      YGMM_DB_URL: jdbc:mysql://mysql:3306/ygmm?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia%2FShanghai
+      YGMM_DB_USER: ygmm
+      YGMM_DB_PASSWORD: ${YGMM_DB_PASSWORD:?Run scripts/demo-setup.sh first}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:?Run scripts/demo-setup.sh first}
+      TOKEN_SECRET: ${TOKEN_SECRET:?Run scripts/demo-setup.sh first}
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    networks: [data, app]
+    restart: unless-stopped
+  nginx:
+    build:
+      context: .
+      dockerfile: deploy/nginx.Dockerfile
+    ports:
+      - "127.0.0.1:${YGMM_HTTPS_PORT:-18443}:443"
+    volumes:
+      - ./.local-demo/tls:/etc/nginx/tls:ro
+    depends_on:
+      backend: {condition: service_started}
+    networks: [app]
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -q -O /dev/null https://127.0.0.1/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+networks:
+  data:
+    internal: true
+  app:
+    internal: true
+volumes:
+  mysql-data:
