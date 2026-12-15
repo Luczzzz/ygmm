@@ -1,37 +1,88 @@
 # 阳光沐苗 · 三端演示
 
-目标 Java/Vue3/Vant 栈的 Docker Compose、同源本机 HTTPS（默认 `https://localhost:18443`）、构建和重置步骤见 [部署运行手册](docs/deployment.md)。须集成 backend/admin/h5 与大屏适配后构建；运行状态和浏览器验收以该手册及实际证据为准。未部署云端，#97 尚待完整验收。
+面向 [#91](https://github.com/Luczzzz/ygmm/issues/91) 的虚构数据演示：县局维护档案、核查预警并下发清单，所负责人分配和审核，民警通过 H5 签收、反馈及退回重提，大屏按同一批办理记录更新脱敏指标。**仅限演示和测试，禁止录入真实未成年人、电话、住址或实际业务记录。**
 
-已有 Python 基线的隔离启动、停止、重置、账号、A–H 验收与缺口见 [本地演示运行手册](docs/local-demo.md)，许可与原型来源见 [第三方声明](THIRD_PARTY_NOTICES.md)。Python 基线浏览器验收尚未执行。以下为保留的旧基线说明。
+## 当前交付栈
 
-使用 Python 3.10+ 标准库和 SQLite，无需安装依赖。所有初始化数据均为虚构数据，禁止录入真实未成年人信息。
+- 后端：Java 17、RuoYi-Vue **3.9.3** / Spring Boot **4.1.2**，真实若依账号、BCrypt、JWT 与 Redis 会话。
+- 管理端：RuoYi-Vue3 3.9.3、Vue 3、Element Plus；H5：独立 Vue 3 / Vant 4 应用。
+- 数据与入口：MySQL **8.4.3**、Redis **7.4.1**、Nginx **1.27.3**，Docker Compose 同源 HTTPS。
+- 大屏：保留蓝色原型与四专题，使用本地 ECharts 5.5.0、Leaflet 1.9.4 和虚构片区 SVG，无外部地图瓦片/CDN 请求。
+
+实际业务服务在 `backend/`，前端在 `admin/`、`h5/` 和 `web/screen.*`。根目录 `server.py`、`*_service.py` 与旧 Python 页面保留为 **legacy 历史基线，不是当前部署路径**；历史说明仍可查阅 [local-demo.md](docs/local-demo.md)。
+
+## 快速启动：本机 HTTPS
+
+先决条件：Linux/macOS shell、Docker Engine + Compose v2、JDK **17**、Maven **3.9+**、Node **22.12+（22.x）或 24+**、npm、OpenSSL 和 curl。构建需要可用的镜像仓库、Maven/npm 包来源及足够缓存空间；建议至少 4 GB 可用内存。
+
+在仓库根目录执行：
 
 ```sh
-python3 server.py
+scripts/demo-setup.sh       # 创建未跟踪的 .env 和本机自签 TLS 证书
+scripts/demo-build.sh       # 构建真实 jar、两个 dist 和容器镜像
+# 可选：复用本机 Maven 仓库（目录需存在、可写）
+# MAVEN_REPO=/path/to/maven-cache scripts/demo-build.sh
+docker compose up -d --wait --wait-timeout 240
+docker compose ps
+curl --fail --show-error --cacert .local-demo/tls/localhost.crt \
+  https://localhost:18443/api/health
 ```
 
-管理端 <http://127.0.0.1:8000/admin/>；H5 <http://127.0.0.1:8000/h5/>；大屏 <http://127.0.0.1:8000/screen/>。首次启动在 `data/demo.sqlite3` 创建演示库；`YGMM_DB=/path/to/demo.sqlite3`、`PORT=8000`、`YGMM_HOST=127.0.0.1` 可配置。已有 T01 库启动时自动补建任务表并添加虚构民警，不重置已有数据。删除本地演示库后重启可重新初始化。
-
-所有账号初始密码 `Demo123!`，个人中心可修改密码。同一浏览器共享登录状态，跨角色操作请使用独立浏览器配置或退出重登。
-
-| 用户名 | 角色与范围 |
+| 入口 | 地址 |
 | --- | --- |
-| sysadmin | 系统管理员；账号、组织、审计，无任务业务权限 |
-| county | 县局业务管理员；全县档案、清单下发、直派任务审核 |
-| station | 城关派出所负责人；本所档案与任务进度只读，直派无审核权 |
-| officer | 城关责任民警；本人任务和相关档案 |
-| officer2 | 西屏责任民警；本人任务和相关档案 |
-| officer3 | 城关协办民警；初始无任务，可用空清单/非承办人场景 |
-| screen | 大屏只读账号；实际人员、有效预警、审核通过走访和脱敏地图流水，无办理权限 |
+| 管理端 | https://localhost:18443/admin/ |
+| 手机 H5 | https://localhost:18443/h5/ |
+| 只读大屏 | https://localhost:18443/screen/ |
+| 来源声明 | https://localhost:18443/notices/THIRD_PARTY_NOTICES.md |
 
-县局在人员档案勾选一条或多条，点击“下发所选档案任务”，指定每人的责任民警、任务类型、办理要求和截止时间。支持日常走访、帮扶教育、专项排摸。清单下每条任务独立待签收。任务不改变档案责任归属或专题分类。档案“详情 / 任务”可查看授权范围内关联任务。原有档案增删改查、四专题多分类、CSV 导入和软归档继续保留。
+默认只发布宿主机 `127.0.0.1:18443`；MySQL、Redis 和后端 8080 不发布宿主机端口。自签证书仅用于本机，浏览器需核对并信任该证书或设置本地例外；不要全局关闭 TLS 校验。初始化、网络、日志、证书续期和配置细节见 [部署运行手册](docs/deployment.md)。
 
-民警进入 H5 工作首页/工作清单，查看本人任务详情后签收；填写处置时间、字典方式与结果、具体反馈、是否后续跟进，再提交审核，无需定位或材料。县局在“清单与审核”进入任务，逐条通过或填写原因退回。退回后民警可补充重提，历史逐版保留反馈及对应意见。办结后无直接修改删除入口，重复审核返回冲突且不重复计数。首次反馈逾期独立标记，逾期仍可办理。
+```sh
+docker compose down                          # 停止，保留数据库
+scripts/demo-reset.sh --confirm-fictional-data # 删除此演示卷内全部业务历史并重新初始化
+```
 
-手动浏览器演示可从两份种子档案下发同一张走访清单，分别用 officer / officer2 办理；县局通过一条、退回另一条，查看50%完成率。退回项补充重提后查看两次反馈及原办结项保持不变，再通过查看100%。officer3 初始为空清单，不能访问其他民警的任务详情。上述步骤是待执行的验收说明；按工作区要求本切片没有新增或运行测试，也未执行浏览器业务验收。
+reset 保留 `.env`、TLS、镜像和旧 Python 数据库；重置后关闭旧会话、清空站点存储并重登。不要对共享或真实数据环境执行。
 
-县局“预警管理”支持手工登记、固定 Excel（`.xlsx`）模板下载与导入，也保留 UTF-8 CSV 导入。XLSX 由 Python 标准库生成和解析，无额外依赖；上传最多 1 MB / 2000 行，按工作表实际行号报告跳过原因，并可追溯来源文件、操作人和批次结果。预警先待人工核查，有效后可直派唯一主处置任务，审核通过才计已处置。格式约定和接口见 [docs/alert-service.md](docs/alert-service.md)。#95 已完成 XLSX 实现；跨角色浏览器业务验收留在集成阶段。
+## 演示账号与六个 H5 页面
 
-精确共享服务接口、字段、权限和下游接入约定见 [docs/task-service.md](docs/task-service.md)。任务记录采用事务、反馈版本唯一约束、每版唯一审核及预警主任务唯一索引；T03 可接入到所分配/转派，T04 可接预警核查下发，T05 可从已办结任务聚合走访工作量。共享服务已保留到所初始状态和审核路径，但集成版本已提供普通档案任务的到所分配/转派动作；预警入口仍仅直派。
+全新虚构种子密码均为 **`Demo123!`**，不得用于共享/生产环境。上游 `admin/ry` 已停用。跨角色使用独立浏览器 profile 或 Playwright context，不能依靠普通标签页隔离身份。
 
-大屏 `/screen/` 保留原型蓝色布局和四专题，接入实际只读后端，每30秒刷新人员、年度有效预警、主任务办结处置数、含往年待处置、年度审核通过走访、近24小时流水和滚动60分钟预警。点击数字查看同口径脱敏明细。地图采用本地原创虚构片区示意，不请求外部瓦片或CDN；未接入分项、暂无记录和更新失败分别提示。WCN 使用显式范围标记去重，新旧演示档案默认模拟本地户籍，详见 [docs/screen-service.md](docs/screen-service.md)。统一 HTTPS 部署、若依/Vue 迁移和跨角色浏览器验收留在集成阶段。当前为单机 SQLite 演示，令牌保存在浏览器本地；演示密码不得用于共享环境。生产部署、真实数据、备份和反向代理均不在此切片内。
+| 账号 | 角色与范围 |
+| --- | --- |
+| sysadmin | 普通授权系统管理员；部门、账号、角色、字典与审计，不自动拥有业务数据权限 |
+| county | 县局业务管理员；全县业务、下发清单、直派任务审核 |
+| station | 城关所负责人；本所到所任务分配、转派、审核；直派任务只读 |
+| officer | 城关责任民警；本人任务及授权关联档案 |
+| officer3 | 城关同所民警；初始空清单、可作为分配/转派对象 |
+| officer2 | 西屏责任民警；本人任务，用于跨所权限核对 |
+| screen | 大屏只读账号；脱敏展示，无业务办理权限 |
+
+首次初始化有两份虚构档案，无预警、任务或已审核走访。H5 只设六个页面：
+
+| 页面 | 路径 |
+| --- | --- |
+| 登录 | `/h5/login` |
+| 工作首页 | `/h5/` |
+| 工作清单 | `/h5/tasks` |
+| 任务详情 | `/h5/tasks/:id` |
+| 处置反馈 | `/h5/tasks/:id/feedback` |
+| 个人中心（密码修改、退出） | `/h5/profile` |
+
+## 主流程与统计规则
+
+1. county 在档案关联多个专题/分类；手工登记或固定 XLSX 模板导入预警，核查为有效、重复或无效。只有有效预警可下发；每条预警只有一条主处置任务。
+2. 将两条有效预警下发到同一派出所，station 分配给 officer / officer3；另从档案直接下发一次走访。
+3. 民警签收并填写处置时间、方式、结果、具体反馈、是否后续跟进五项，不要求定位或照片。提交仅进入待审核，不增加处置量。
+4. station 对两条到所任务一条通过、一条写原因退回：清单完成率 50%。退回项补充重提后再通过，保留两版反馈和意见，完成率 100%。直派走访由 county 审核。
+5. screen 每 30 秒刷新：有效预警 2、已处置 0→1→2、待处置 2→1→0；走访审核后只增加走访 1，不增加预警。年度处置率与含往年积压的待处置分开，流水为最近 24 小时，滚动预警为 60 分钟；数字可下钻同口径脱敏明细。
+
+这些是操作步骤与预期，**不是通过声明**。接口、状态与实现以 [backend/README.md](backend/README.md) 为当前契约；任务、预警和大屏专题说明分别见 [task-service.md](docs/task-service.md)、[alert-service.md](docs/alert-service.md)、[screen-service.md](docs/screen-service.md)。
+
+## 验收证据与交付边界
+
+- [浏览器验收说明](tests/browser/README.md)：真实 Java/MySQL/Redis/HTTPS 环境，[A–D 主流程源](tests/browser/10-main-flow.spec.mjs)、[E–H 源](tests/browser/20-additional-scenarios.spec.mjs) 与 [大屏补充](tests/browser/30-screen-resilience.spec.mjs)；每个角色独立会话，不 mock 业务响应。
+- [首次 RED 报告](tests/browser/evidence/initial-red.md) / [JSON](tests/browser/evidence/initial-red.json)：当时入口连接被拒绝，不是业务通过记录。
+- 后续执行会生成 `tests/browser/artifacts/acceptance.md`、`acceptance.json`、`results.json`、HTML 报告与截图/trace（该目录不入 Git，需由验收执行者另行保存）。以已报告的实际执行结果为准，失败、跳过、中断或未执行不能算通过；打包脚本的 `-DskipTests` 也不代表测试通过。
+
+当前交付方式是**本机隔离虚构数据栈**，不是生产部署。**没有部署云端；云部署及复验等待另行授权**，不能因本地交付而声称已上线。A–H 与浏览器证据由集成验收持续生成，在最终报告到齐前不作全部通过或关闭 #91 的声明。第三方框架、离线大屏库、镜像及待核实的原型授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
