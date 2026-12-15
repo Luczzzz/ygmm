@@ -203,10 +203,10 @@ def import_rows(data):
   encoded=data['xlsx']
   if not isinstance(encoded,str) or not encoded or len(encoded)>1_333_336:
    raise tasks.TaskError(400,'请上传不超过 1 MB 的 XLSX 文件（Base64 编码）')
-  try:
-   raw=base64.b64decode(encoded,validate=True)
-   return alert_xlsx.parse(raw,COLUMNS)
-  except (ValueError,binascii.Error) as exc: raise tasks.TaskError(400,str(exc) or 'XLSX Base64 编码无效')
+  try: raw=base64.b64decode(encoded,validate=True)
+  except (ValueError,binascii.Error): raise tasks.TaskError(400,'XLSX Base64 编码无效，请提供不带前缀的完整文件编码')
+  try: return alert_xlsx.parse(raw,COLUMNS)
+  except ValueError as exc: raise tasks.TaskError(400,str(exc))
  text=data['csv']
  if not isinstance(text,str) or not text.strip() or len(text.encode('utf-8'))>1_000_000:
   raise tasks.TaskError(400,'请上传不超过 1 MB 的 UTF-8 CSV 文件')

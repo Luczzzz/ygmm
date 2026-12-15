@@ -17,6 +17,12 @@ ROLES = {
 }
 TOPICS = ('防性侵', '防犯罪', '防自杀', '其他')
 DEMO_PASSWORD = 'Demo123!'
+STATIC_TYPES = {
+ '.css': 'text/css; charset=utf-8',
+ '.js': 'text/javascript; charset=utf-8',
+ '.csv': 'text/csv; charset=utf-8',
+ '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+}
 
 def now(): return datetime.now(timezone.utc).isoformat(timespec='seconds')
 def digest(password, salt): return hashlib.pbkdf2_hmac('sha256', password.encode(), salt.encode(), 180_000).hex()
@@ -94,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
    return self.send(200,(ROOT/'web'/'index.html').read_bytes().replace(b'__ENTRY__',page.encode()),'text/html; charset=utf-8')
   if path.startswith('/assets/'):
    file=ROOT/'web'/Path(path).name
-   if file.is_file(): return self.send(200,file.read_bytes(),'text/css; charset=utf-8' if file.suffix=='.css' else 'text/javascript; charset=utf-8')
+   if file.is_file(): return self.send(200,file.read_bytes(),STATIC_TYPES.get(file.suffix.lower(),'application/octet-stream'))
    return self.fail(404,'未找到')
   if path=='/api/health': return self.send(200,{'ok':True,'environment':'演示环境'})
   user=self.auth()
