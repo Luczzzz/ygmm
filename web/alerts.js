@@ -14,7 +14,7 @@ async function showAlerts(){
  $('#tasksView').innerHTML='<p role="status">正在读取预警…</p>';
  const query=new URLSearchParams({...alertFilter,pageNum:alertPage,pageSize:20});
  const r=await api('/api/alerts?'+query),s=r.summary,manage=alertUser.role==='county_admin';
- $('#tasksView').innerHTML=`<div class="heading"><div><h1>预警管理</h1><p>仅含虚构记录。有效预警的主任务审核通过后才计为已处置。</p></div>${manage?'<button id="newAlert">登记虚构预警</button>':''}</div><div class="work-counts"><span>${s.year} 年有效 <strong>${s.annual_valid}</strong></span><span>年度已处置 <strong>${s.annual_completed}</strong></span><span>年度处置率 <strong>${s.annual_rate}%</strong></span><span>待处置（含往年） <strong>${s.pending}</strong></span></div><p>上述数字与当前权限及筛选条件一致；年度按发生时间（北京时间）计算。待核查、重复和无效记录均不计入。</p><div class="toolbar"><label>核查状态<select id="alertStatus"><option value="">全部</option>${Object.entries(alertLabels).map(([k,v])=>`<option value="${k}" ${alertFilter.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label>业务专题<select id="alertTopic"><option value="">全部专题</option>${topics.map(t=>`<option ${alertFilter.topic===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label><label>处置状态<select id="alertDisposal"><option value="">全部</option><option value="pending" ${alertFilter.disposal_status==='pending'?'selected':''}>待处置</option><option value="completed" ${alertFilter.disposal_status==='completed'?'selected':''}>已处置</option></select></label><button id="refreshAlerts" class="secondary">刷新</button>${manage?'<button id="dispatchAlerts">直派所选有效预警</button><button id="alertTemplate" class="secondary">下载 CSV 模板</button><label class="upload">导入 CSV<input id="alertCsv" type="file" accept=".csv,text/csv" hidden></label><button id="alertBatches" class="secondary">导入批次</button>':''}</div>${manage?'<p>导入仅支持 UTF-8 CSV，不支持 XLSX。模板只有列标题，不含可被误导入的示例行；发生时间填写带时区 ISO 时间，例如 2026-01-10T09:00:00+08:00。</p>':''}<ul class="task-rows">${alertRows(r.rows,manage)}</ul><div class="toolbar"><button id="alertPrev" class="secondary" ${alertPage===1?'disabled':''}>上一页</button><span>第 ${alertPage} 页，共 ${r.total} 条</span><button id="alertNext" class="secondary" ${alertPage*20>=r.total?'disabled':''}>下一页</button></div>`;
+ $('#tasksView').innerHTML=`<div class="heading"><div><h1>预警管理</h1><p>仅含虚构记录。有效预警的主任务审核通过后才计为已处置。</p></div>${manage?'<button id="newAlert">登记虚构预警</button>':''}</div><div class="work-counts"><span>${s.year} 年有效 <strong>${s.annual_valid}</strong></span><span>年度已处置 <strong>${s.annual_completed}</strong></span><span>年度处置率 <strong>${s.annual_rate}%</strong></span><span>待处置（含往年） <strong>${s.pending}</strong></span></div><p>上述数字与当前权限及筛选条件一致；年度按发生时间（北京时间）计算。待核查、重复和无效记录均不计入。</p><div class="toolbar"><label>核查状态<select id="alertStatus"><option value="">全部</option>${Object.entries(alertLabels).map(([k,v])=>`<option value="${k}" ${alertFilter.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label>业务专题<select id="alertTopic"><option value="">全部专题</option>${topics.map(t=>`<option ${alertFilter.topic===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label><label>处置状态<select id="alertDisposal"><option value="">全部</option><option value="pending" ${alertFilter.disposal_status==='pending'?'selected':''}>待处置</option><option value="completed" ${alertFilter.disposal_status==='completed'?'selected':''}>已处置</option></select></label><button id="refreshAlerts" class="secondary">刷新</button>${manage?'<button id="dispatchAlerts">直派所选有效预警</button><button id="alertTemplate" class="secondary">下载 Excel 模板</button><label class="upload">导入 XLSX / CSV<input id="alertImport" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.csv,text/csv" hidden></label><button id="alertBatches" class="secondary">导入批次</button>':''}</div>${manage?'<p>支持固定 Excel（.xlsx）模板及 UTF-8 CSV，最多 1 MB / 2000 行。Excel 请保留唯一的“预警导入”工作表及五列标题，填写文本值，不使用公式或合并单元格。模板只有列标题；发生时间填写带时区 ISO 文本，例如 2026-01-10T09:00:00+08:00。</p>':''}<ul class="task-rows">${alertRows(r.rows,manage)}</ul><div class="toolbar"><button id="alertPrev" class="secondary" ${alertPage===1?'disabled':''}>上一页</button><span>第 ${alertPage} 页，共 ${r.total} 条</span><button id="alertNext" class="secondary" ${alertPage*20>=r.total?'disabled':''}>下一页</button></div>`;
  alertBind();
  for(const [id,key] of [['alertStatus','status'],['alertTopic','topic'],['alertDisposal','disposal_status']])$('#'+id).onchange=e=>{alertFilter[key]=e.target.value;alertPage=1;showAlerts().catch(taskError)};
  $('#refreshAlerts').onclick=()=>showAlerts().catch(taskError);
@@ -23,12 +23,24 @@ async function showAlerts(){
  if(!manage)return;
  $('#newAlert').onclick=()=>newAlert().catch(taskError);
  $('#dispatchAlerts').onclick=()=>dispatchAlerts([...document.querySelectorAll('.dispatch-alert:checked')].map(x=>x.value)).catch(taskError);
- $('#alertTemplate').onclick=async()=>{try{const t=unwrap(await api('/api/alerts/template')),url=URL.createObjectURL(new Blob([t.csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=t.filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){taskError(e)}};
+ $('#alertTemplate').onclick=async()=>{try{const t=unwrap(await api('/api/alerts/template')),bytes=Uint8Array.from(atob(t.xlsx),char=>char.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:t.content_type})),a=document.createElement('a');a.href=url;a.download=t.filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){taskError(e)}};
  $('#alertBatches').onclick=()=>showAlertBatches().catch(taskError);
- $('#alertCsv').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  e.target.disabled=true;
-  try{if(!file.name.toLowerCase().endsWith('.csv'))throw Error('请使用 UTF-8 CSV 文件；不支持 XLSX');if(file.size>1_000_000)throw Error('CSV 文件不得超过 1 MB');const batch=unwrap(await api('/api/alert-imports',{method:'POST',body:JSON.stringify({source:file.name,csv:await file.text()})}));await showAlertBatches(batch.id)}catch(err){taskError(err)}finally{e.target.disabled=false;e.target.value=''}
+ $('#alertImport').onchange=async e=>{
+  const input=e.target,file=input.files[0];if(!file)return;
+  input.disabled=true;
+  try{
+   const name=file.name.toLowerCase();
+   if(!name.endsWith('.xlsx')&&!name.endsWith('.csv'))throw Error('请使用固定 Excel（.xlsx）模板或 UTF-8 CSV 文件');
+   if(!file.size||file.size>1_000_000)throw Error('文件须非空且不超过 1 MB');
+   const payload={source:file.name};
+   if(name.endsWith('.xlsx')){
+    const bytes=new Uint8Array(await file.arrayBuffer());let binary='';
+    for(let start=0;start<bytes.length;start+=8192)binary+=String.fromCharCode(...bytes.subarray(start,start+8192));
+    payload.xlsx=btoa(binary);
+   }else payload.csv=await file.text();
+   const batch=unwrap(await api('/api/alert-imports',{method:'POST',body:JSON.stringify(payload)}));
+   await showAlertBatches(batch.id);
+  }catch(err){taskError(err)}finally{input.disabled=false;input.value=''}
  };
 }
 async function newAlert(){
