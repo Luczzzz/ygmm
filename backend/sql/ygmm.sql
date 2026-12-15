@@ -36,6 +36,8 @@ INSERT INTO sys_user_role VALUES(106,103);
 INSERT INTO sys_role_menu(role_id,menu_id)
 SELECT 100,menu_id FROM sys_menu WHERE menu_id=1 OR menu_id IN (100,101,103,105) OR parent_id IN (100,101,103,105);
 DELETE FROM sys_role_menu WHERE role_id=100 AND menu_id IN (1006,1007);
+-- Role detail is used by the ordinary system-management edit form.
+INSERT IGNORE INTO sys_role_menu(role_id,menu_id) SELECT 100,menu_id FROM sys_menu WHERE perms IN ('system:user:query','system:dept:query','system:role:query','system:dict:query');
 -- Business grants are function permissions. Fixed Vue business routes do not enter getRouters.
 DELETE FROM sys_menu WHERE menu_id=2100;
 INSERT INTO sys_menu(menu_id,menu_name,parent_id,order_num,path,menu_type,visible,status,perms,create_by,create_time) VALUES(2100,'ygmm:person:read',0,1,'','F','0','0','ygmm:person:read','demo',NOW());
