@@ -251,7 +251,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   background:var(--panel-bg);border:1px solid var(--bd);
   box-shadow:inset 0 0 20px rgba(24,144,255,.08),0 0 8px rgba(24,144,255,.12);
 }
-/* 高德卫星影像底图 + 路网注记（深色化处理，避免与暗色大屏冲突） */
+/* Leaflet 本地虚构片区示意底图 */
 #leafMap{position:absolute;inset:0;z-index:1;background:#04121f;}
 #leafMap.leaflet-container{background:#04121f;font-family:var(--font);outline:none;}
 #leafMap .tile-sat .leaflet-tile{filter:brightness(.95) saturate(.92) contrast(1.02);}
@@ -418,6 +418,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .hm-intro{font-size:14.5px;line-height:1.8;color:#EAF7FF;letter-spacing:.5px;margin-bottom:3px;}
 .hm-li{font-size:13.5px;line-height:1.95;color:#BCD9F2;padding-left:16px;letter-spacing:.5px;}
 </style>
+<link rel="stylesheet" href="/assets/vendor/leaflet-1.9.4/leaflet.css">
 <link rel="stylesheet" href="/assets/screen.css">
 </head>
 <body>
@@ -463,7 +464,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6.2 3.6v16.8"/><path d="M6.2 4.6h10.6l-2.4 3.4 2.4 3.4H6.2"/></symbol>
 </svg>
 
-<section id="screenLogin" class="screen-login" hidden><form id="screenLoginForm"><h1>阳光沐苗 · 大屏登录</h1><p>演示环境 · 仅含虚构数据 · 只读展示</p><label>账号<input name="username" autocomplete="username" value="screen" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button class="dm-btn">登录大屏</button><p id="loginError" role="alert"></p><details><summary>本地演示账号</summary><p>screen / Demo123!</p></details><a href="/admin/">返回管理端</a></form></section>
+<section id="screenLogin" class="screen-login" hidden><form id="screenLoginForm"><h1>阳光沐苗 · 大屏登录</h1><p>演示环境 · 仅含虚构数据 · 只读展示</p><label>账号<input name="username" autocomplete="username" value="screen" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button class="dm-btn">登录大屏</button><p id="loginError" role="alert"></p><p>请使用部署时提供的大屏只读账号登录。</p><a href="/admin/">返回管理端</a></form></section>
 <div id="dashboard" hidden>
 
   <!-- ================= 顶部标题区 ================= -->
@@ -546,15 +547,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   <!-- ================= 预警地图 + 三大业务模块（Tab 切换） ================= -->
   <main class="workspace">
 
-    <!-- ========== 左侧：高德地图（各类预警地图化实时提醒） ========== -->
+    <!-- ========== 左侧：本地示意地图（单位级预警联动） ========== -->
     <section class="map-area">
-      <div id="leafMap"><svg id="screenMap" viewBox="0 0 1000 760" role="img" aria-label="虚构辖区示意图"><defs><pattern id="screenGrid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#194b6b" stroke-width="1"/></pattern></defs><rect width="1000" height="760" fill="#0b2036"/><rect width="1000" height="760" fill="url(#screenGrid)"/><g id="mapDrawing"><path d="M145 180L365 92 640 158 814 310 760 535 535 651 290 565 127 380Z" fill="#123c57" stroke="#55b9da" stroke-width="3"/><path d="M365 92L420 350 290 565M420 350L814 310M420 350L535 651" fill="none" stroke="#3784a6" stroke-width="2" stroke-dasharray="10 10"/><path d="M230 128Q640 290 675 595" fill="none" stroke="#20668a" stroke-width="16" opacity=".6"/><text x="250" y="235" fill="#a2cee9" font-size="23">城关演示片区</text><text x="535" y="470" fill="#a2cee9" font-size="23">西屏演示片区</text><g id="mapPoints"></g></g></svg><p id="mapEmpty" class="map-empty">正在连接演示后端…</p></div>
+      <div id="leafMap" role="region" aria-label="虚构辖区示意地图"></div><p id="mapEmpty" class="map-empty">正在连接演示后端…</p>
       <div class="map-tint"></div>
       <div class="map-ovl">
         <span class="mo-title"><i class="live"></i>有效预警 · 虚构辖区示意</span>
         <span class="mo-stat">
-          <span>近1小时预警<b id="mapWarnN">0</b>条</span><i class="vd"></i>
-          <span>待处置<b id="mapTodoN">0</b>条</span><i class="vd"></i>
+          <span>近1小时预警<b id="mapWarnN">—</b>条</span><i class="vd"></i>
+          <span>待处置<b id="mapTodoN">—</b>条</span><i class="vd"></i>
           <span class="mut">更新<b id="mapUpd">--:--:--</b></span>
         </span>
       </div>
@@ -562,18 +563,18 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
         <div class="feed-hd">
           <i class="live"></i><span class="tt">近24小时有效预警流水</span>
           <span class="fd-dim" id="feedDim">防性侵</span>
-          <span class="ln"></span><span class="fd-cnt" id="feedCnt">0 条</span>
+          <span class="ln"></span><span class="fd-cnt" id="feedCnt">—</span><button id="feedReset" hidden>全部流水</button>
         </div>
         <div class="feed-list" id="mapFeed"></div>
       </div>
       <div id="mapToast"></div>
-      <div class="map-zoom"><i id="mzIn" title="放大">+</i><i id="mzOut" title="缩小">−</i></div>
+      <div class="map-zoom"><button id="mzIn" aria-label="放大示意图">+</button><button id="mzOut" aria-label="缩小示意图">−</button><button id="mzReset">复位</button></div>
       <div class="map-src">本地原创示意图 · 虚构单位级点位 · 非实际地理位置</div>
     </section>
 
     <!-- ========== 右侧：防性侵 / 防犯罪 / 防自杀（Tab 切换） ========== -->
     <section class="side-area">
-      <div class="side-tabs" id="sideTabs">
+      <div class="side-tabs" id="sideTabs" role="tablist" aria-label="业务专题">
         <i class="st on" data-d="sex"><svg class="ct-ic"><use href="#i-shield-heart"/></svg><span class="ct-tx">防性侵</span></i>
         <i class="st" data-d="crime"><svg class="ct-ic"><use href="#i-shield-alert"/></svg><span class="ct-tx">防犯罪</span></i>
         <i class="st" data-d="sui"><svg class="ct-ic"><use href="#i-heart-pulse"/></svg><span class="ct-tx">防自杀</span></i>
@@ -786,11 +787,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   </div>
 
   <!-- ================= 统计口径说明弹窗 ================= -->
-  <div class="dm-mask" id="hmMask" style="display:none">
+  <div class="dm-mask" id="hmMask" role="dialog" aria-modal="true" aria-labelledby="hmTitle" tabindex="-1" style="display:none">
     <div class="dm" style="width:600px">
       <div class="dm-hd">
         <div class="dm-t"><span class="dm-tt" id="hmTitle">统计口径说明</span></div>
-        <i class="dm-x" id="hmClose">×</i>
+        <button class="dm-x" id="hmClose" aria-label="关闭统计口径">×</button>
       </div>
       <div class="hm-body"><div class="hm-txt" id="hmTxt"></div></div>
     </div>
@@ -800,6 +801,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 </div>
 
 
+<script src="/assets/vendor/echarts-5.5.0/echarts.min.js" defer></script>
+<script src="/assets/vendor/leaflet-1.9.4/leaflet.js" defer></script>
 <script src="/assets/screen.js" defer></script>
 </body>
 </html>
