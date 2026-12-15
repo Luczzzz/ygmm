@@ -147,6 +147,11 @@ def parse(raw, columns):
    relationships = _relationships(archive, rels_path, base)
    kind, sheet_path = relationships.get(sheets[0].get('{'+DOC_RELS+'}id'), (None, None))
    if kind != DOC_RELS+'/worksheet': raise ValueError('XLSX 工作表关联无效')
+   if overrides.get('/'+sheet_path) != 'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml':
+    raise ValueError('XLSX 工作表内容类型无效')
+   # Excel can store hyperlinks in the worksheet's own relationships.
+   sheet_rels = posixpath.join(posixpath.dirname(sheet_path), '_rels', posixpath.basename(sheet_path)+'.rels')
+   if sheet_rels in names: _relationships(archive, sheet_rels, posixpath.dirname(sheet_path))
    strings = []
    shared = [path for kind, path in relationships.values() if kind == DOC_RELS+'/sharedStrings']
    if len(shared) > 1: raise ValueError('XLSX 共享文本表重复')
