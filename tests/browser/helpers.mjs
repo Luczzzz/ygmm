@@ -117,12 +117,13 @@ export async function openTask(page, name, title) {
   await expect(page.getByRole('heading', { name: new RegExp(name) })).toBeVisible();
   return decodeURIComponent(new URL(page.url()).pathname.split('/').at(-1));
 }
+export const adminStatus = (page, value) => page.locator('.business-page .el-space .el-tag__content').filter({ hasText: new RegExp(`^${value}$`) });
 export async function assign(page, name, title, officer) {
   const id = await openTask(page, name, title);
-  await expect(page.getByText('待分配', { exact: true })).toBeVisible();
+  await expect(adminStatus(page, '待分配')).toBeVisible();
   await select(page, '责任民警', new RegExp(`\\(${officer}\\)$`));
   await page.getByRole('button', { name: '确认分配', exact: true }).click();
-  await expect(page.getByText('待签收', { exact: true })).toBeVisible();
+  await expect(adminStatus(page, '待签收')).toBeVisible();
   return id;
 }
 export async function h5Submit(page, id, content, { sign = true, validate = false } = {}) {
@@ -148,18 +149,19 @@ export async function h5Submit(page, id, content, { sign = true, validate = fals
 }
 export async function review(page, id, reason = null) {
   await page.goto(adminPath(`tasks/${id}`));
-  await expect(page.getByText('待审核', { exact: true })).toBeVisible();
+  await expect(adminStatus(page, '待审核')).toBeVisible();
   if (reason) await field(page, '审核意见', reason);
   await page.getByRole('button', { name: reason ? '退回补充' : '通过并办结', exact: true }).click();
-  await expect(page.getByText(reason ? '已退回' : '已办结', { exact: true })).toBeVisible();
+  await expect(adminStatus(page, reason ? '已退回' : '已办结')).toBeVisible();
 }
 export async function completion(page, title, percentage) {
   await page.goto(adminPath('lists'));
   await page.getByText('查看清单及派出所进度', { exact: true }).click();
-  await expect(page.getByRole('row').filter({ hasText: title }).filter({ has: page.getByRole('button', { name: title, exact: true }) })).toContainText(`${percentage}%`);
+  await expect(page.getByRole('row').filter({ hasText: title }).filter({ has: page.getByRole('button', { name: title, exact: true }) }).getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(percentage));
 }
 export const metric = (page, key) => page.locator(`[data-metric="${key}"]:visible`).first();
 export async function metrics(page, values, { refresh = false } = {}) {
+  await page.bringToFront(); // Observe the display as a user would; avoid background-tab timer throttling.
   if (refresh) await page.reload();
   for (const [key, value] of Object.entries(values)) await expect(metric(page, key)).toHaveText(String(value), { timeout: 40_000 });
 }

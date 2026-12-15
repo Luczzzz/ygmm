@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { login, run, adminPath, createPerson, registerValidAlert, dispatch, assign, openTask, h5Submit, review, completion, metrics, detailCount } from './helpers.mjs';
+import { login, run, adminPath, createPerson, registerValidAlert, dispatch, assign, openTask, h5Submit, review, completion, metrics, detailCount, adminStatus } from './helpers.mjs';
 
 // One uninterrupted A→D transaction: later stages cannot be green if an earlier stage fails.
 // Never retry this mutating scenario against the same database.
@@ -42,14 +42,14 @@ test('A–D: station warning list and direct visit update the same screen after 
       secondId = await assign(station, second, list, 'officer3');
       await dispatch(county, [first], visit);
       visitId = await openTask(county, first, visit);
-      await expect(county.getByText('待签收', { exact: true })).toBeVisible();
+      await expect(adminStatus(county, '待签收')).toBeVisible();
       for (const [page, own, other] of [[officer, first, second], [peer, second, first]]) {
         await page.goto('/h5/tasks');
         await expect(page.getByRole('link').filter({ hasText: own }).first()).toBeVisible();
         await expect(page.getByRole('link').filter({ hasText: other })).toHaveCount(0);
-        await page.getByLabel('办理状态', { exact: true }).selectOption({ label: '待签收' });
+        await page.getByRole('combobox', { name: '办理状态', exact: true }).selectOption({ label: '待签收' });
         await expect(page.getByRole('link').filter({ hasText: own }).first()).toBeVisible();
-        await page.getByLabel('办理状态', { exact: true }).selectOption({ label: '已办结' });
+        await page.getByRole('combobox', { name: '办理状态', exact: true }).selectOption({ label: '已办结' });
         await expect(page.getByText('暂无符合条件的任务', { exact: true })).toBeVisible();
       }
       await outside.reload();
@@ -103,7 +103,7 @@ test('A–D: station warning list and direct visit update the same screen after 
       await detailCount(screen, 'visits', 1);
       await detailCount(screen, 'annual_valid', 2);
       await county.reload();
-      await expect(county.getByText('已办结', { exact: true })).toBeVisible();
+      await expect(adminStatus(county, '已办结')).toBeVisible();
       await expect(county.getByRole('button', { name: /提交审核|通过并办结|退回补充|删除/ })).toHaveCount(0);
       await officer.goto('/h5/profile');
       await officer.getByRole('button', { name: '退出登录', exact: true }).click();
