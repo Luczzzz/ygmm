@@ -1,6 +1,8 @@
-# Python 本地演示运行手册（T06 迁移前基线）
+# Python / SQLite 历史演示归档（legacy，非当前部署）
 
-对应 #97 / #91，代码基线 `ffc3c70`。**仅使用虚构数据，禁止录入真实未成年人、真实联系电话、住址或业务记录。** 本文用于保留已有 Python 演示的可复现入口；目标 Java/Vue/Vant 部署另见后续交付文档。本基线是单进程 HTTP / SQLite，不能代表 MySQL、Redis、Nginx、HTTPS 或 Docker Compose 已交付。
+> **本文仅保留迁移前历史记录。当前交付为 Java 17 / RuoYi / MySQL 8 / Redis / Vue 3 / Vant 的本机 HTTPS Compose 栈，启动请使用 [deployment.md](deployment.md) 和 [根 README](../README.md)，不要按本文部署 #91。下文账号、HTTP 端口、表结构、缺口和验收状态只描述旧 Python 基线，不代表当前 Java 实现或当前验收结果。**
+
+历史对应 #97 / #91，代码基线 `ffc3c70`。**仅使用虚构数据，禁止录入真实未成年人、真实联系电话、住址或业务记录。** 本文用于保留已有 Python 演示的可复现入口；当前 Java/Vue/Vant 部署见 [deployment.md](deployment.md)。本基线是单进程 HTTP / SQLite，不能代表 MySQL、Redis、Nginx、HTTPS 或 Docker Compose 已交付。
 
 ## 启动、停止、重置
 
@@ -89,9 +91,11 @@ WCN 范围种子模拟本地户籍，不对接外部底库。预警、处置、�
 - 创建实际发生于 60 分钟及 24 小时边界两侧的虚构有效预警，核对滚动预警、流水和地图；不要把年度总数当作近一小时数。
 - 空结果 0/“暂无记录”；无来源指标“暂未接入”；停止服务后下一刷新“更新失败”，保留原更新时间，重启恢复。记录自动 30 秒刷新前后时间。
 
-## 已知缺口与后续栈交付
+## 历史缺口与当时的后续栈计划
 
-本地演示不是 #91 约定的 RuoYi Java/MySQL/Redis/Vue/Vant 栈。Docker Compose、Nginx、统一 HTTPS、内部数据库网络及目标栈迁移在本基线均未交付；后续打包须以实际构建产物和初始化 schema 为准，不得用空容器或 Python 代理宣称完成。云服务器没有部署授权，未执行任何云部署。
+**本节是旧 Python 基线的历史限制，不是当前 Java 交付状态。** 当前实现及实际验收请查 [backend/README.md](../backend/README.md)、[部署手册](deployment.md) 与 [统一浏览器验收](../tests/browser/README.md)。
+
+此旧本地演示不是 #91 约定的 RuoYi Java/MySQL/Redis/Vue/Vant 栈。Docker Compose、Nginx、统一 HTTPS、内部数据库网络及目标栈迁移在本基线均未交付；后续打包须以实际构建产物和初始化 schema 为准，不得用空容器或 Python 代理宣称完成。云服务器没有部署授权，未执行任何云部署。
 
 其他缺口：预警到所下发入口、档案 XLSX、完整账号/角色/部门/字典维护、专题分类建模与范围维护 UI；三端真机/浏览器 A–H 联调待实际执行。保留大屏原型与许可来源说明见 [第三方与来源声明](../THIRD_PARTY_NOTICES.md)。
 

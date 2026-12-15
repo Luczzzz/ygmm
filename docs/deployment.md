@@ -1,18 +1,18 @@
-# T06 本机 HTTPS / Compose 交付
+# 本机 HTTPS / Compose 交付运行手册
 
-用于 #97 / #91 的**隔离虚构数据演示**。禁止录入真实未成年人、住址、联系电话或实际业务记录。没有进行云服务器部署，没有获得云部署授权。Python/SQLite 旧基线保留于 [local-demo.md](local-demo.md)；目标环境使用实际 RuoYi Java jar、Vue3 管理端、Vant H5、原型静态大屏、MySQL 8 和 Redis。
+用于 #97 / #91 的**隔离虚构数据演示**。禁止录入真实未成年人、住址、联系电话或实际业务记录。没有进行云服务器部署，没有获得云部署授权。当前交付使用实际 Java 17 / RuoYi-Vue 3.9.3 / Spring Boot 4.1.2 jar、Vue3 管理端、Vant H5、原型静态大屏、MySQL 8 和 Redis。Python/SQLite 旧基线仅归档于 [local-demo.md](local-demo.md)，不参与本部署。
 
 ## 交付文件和服务边界
 
-- `compose.yaml`：项目名 `ygmm-demo`，MySQL 8.4.3、Redis 7.4.1、Java17 后端和 Nginx 1.27.3。只发布 `127.0.0.1:18443:443`；MySQL/Redis/8080 没有宿主机发布端口。两个 Docker 网络均为 `internal: true`，数据服务仅在 data 网络，Nginx 仅在 app 网络。
+- `compose.yaml`：项目名 `ygmm-demo`，MySQL 8.4.3、Redis 7.4.1、Java17 后端和 Nginx 1.27.3。只发布 `127.0.0.1:18443:443`；MySQL/Redis/8080 没有宿主机发布端口。`data` 网络为 `internal: true`，MySQL/Redis 仅连接该内部网络；`app` 为 bridge 网络以支持本机 HTTPS 发布，Nginx 仅在 app，后端连接 app 与 data。不能将 app 改为 internal 后仍假定宿主机端口可达。
 - `deploy/backend.Dockerfile`：复制真实 `backend/ruoyi-admin/target/ruoyi-admin.jar` 到 Java17 运行时，以非 root 用户启动 8080；不是 Python 代理。
-- `deploy/nginx.Dockerfile`：复制 `admin/dist`、`h5/dist`、`web/screen.*`、`web/vendor/`（含适用声明）与许可文件，不在容器启动时下载前端依赖。
+- `deploy/nginx.Dockerfile`：复制 `admin/dist`、`h5/dist`、`web/screen.*`、`web/screen-map.svg`、`web/vendor/`（含适用声明）与许可文件，不在容器启动时下载前端依赖。
 - `deploy/nginx.conf`：同源 `/admin/`、`/h5/`、`/screen/` 与 `/api/`；管理端/H5 使用 history fallback。API 去除 `/api/` 前缀后转发 Java 根路由。大屏资源 `/assets/screen.js`、`/assets/screen.css`、`/assets/vendor/` 保留；当前静态大屏没有 history 路由，`/screen/` 刷新返回 index，未知子路径返回 404。
 - `.env` 与 `.local-demo/tls` 均不提交、不进入镜像。固定镜像标签便于复现；尚未按镜像 digest 锁定，首次构建仍需 Docker 镜像及 Maven/npm 包来源可用。
 
 ## 先决条件与构建
 
-Linux/macOS shell、Docker Engine + Compose v2 或更新、JDK17 / Maven3.9+、Node22 LTS / npm、OpenSSL、curl。预留至少 4 GB 可用内存和构建缓存空间。检查版本，并确认 backend/admin/h5 三个迁移目录已经集成，不能从只有 Python 的旧提交执行构建。
+Linux/macOS shell、Docker Engine + Compose v2 或更新、JDK17 / Maven3.9+、Node **22.12+（22.x）或 24+** / npm、OpenSSL、curl。预留至少 4 GB 可用内存和构建缓存空间。检查版本；构建要求当前 backend/admin/h5 源码与锁文件，不适用于只有 Python 的旧提交。构建脚本执行相同 Node 门槛检查，Node 22.0–22.11 或 23 不满足该交付要求。
 
 ```sh
 docker compose version
@@ -57,7 +57,7 @@ curl --fail --show-error --cacert .local-demo/tls/localhost.crt https://localhos
 
 MySQL 首次创建空数据卷时按选中数据库 `ygmm` 执行：`backend/sql/ry_20261117.sql` → `backend/sql/quartz.sql` → `backend/sql/ygmm.sql`。这些 SQL 挂载只读，无硬编码 USE 其他库。Docker 的 initdb 只在**空卷首次启动**执行：修改 SQL 后简单 restart 不会重放。初始化失败须查看 MySQL 日志，修复后重置演示卷，不能把半初始化库当作成功。
 
-后端通过 `YGMM_DB_URL/USER/PASSWORD`、`SPRING_DATA_REDIS_HOST/PORT/PASSWORD`、`TOKEN_SECRET` 覆盖配置；druid 为默认 profile。Redis 不开启持久化，重启清除会话/缓存；数据库持久化在项目的 mysql-data 卷。
+后端通过 `YGMM_DB_URL/USER/PASSWORD`、`SPRING_DATA_REDIS_HOST/PORT/PASSWORD`、`TOKEN_SECRET` 覆盖配置；druid 为默认 profile。Redis 关闭 AOF，未挂载持久化卷，不保证容器重建后的会话/缓存保留；完整重置通过下方脚本重建 Redis 容器。MySQL 数据持久化在项目的 mysql-data 卷。
 
 ```sh
 # 停止但保留数据库与镜像
@@ -74,21 +74,36 @@ reset 是破坏性命令：清除该 Compose 项目的全部档案变更、预�
 
 ## 浏览器验收安排和真实状态
 
-后端确认的种子账号为 sysadmin、county、station、officer、officer2、officer3、screen，密码 `Demo123!`。使用不同浏览器 profile 或 Playwright 独立 context 隔离登录，同一浏览器普通标签会共享状态。初始 officer3 无任务；officer/officer3 同所，officer2 在另所，适合越权与转派场景。实际 SQL 种子与新 UI 的档案标识应以集成后的库/页面为准，旧 Python p-1001 等标识不能未经核对当作 Java seed。
+全新数据库的种子账号及角色范围见 [根 README](../README.md#演示账号与六个-h5-页面)：sysadmin、county、station、officer、officer2、officer3、screen，密码 `Demo123!`。上游 admin/ry 已停用。使用不同浏览器 profile 或 Playwright 独立 context 隔离登录，同一浏览器普通标签会共享状态。初始 officer3 无任务；officer/officer3 同所，officer2 在另所，适合越权与转派场景。当前 `backend/sql/ygmm.sql` 提供两份虚构档案 p-1001 / p-1002，初始无预警、任务、已审核走访；执行时仍应核对页面初始状态。
 
-详细业务操作及预期见 [A–H 清单](local-demo.md#a–h-验收清单与证据) 和 #91；该清单记录 Python 基线，Java 迁移后的实现/结果必须另行记录。验收执行顺序：
+当前 API 及状态以 [backend/README.md](../backend/README.md) 为准。主流程源为 [`10-main-flow.spec.mjs`](../tests/browser/10-main-flow.spec.mjs)，E–H 为 [`20-additional-scenarios.spec.mjs`](../tests/browser/20-additional-scenarios.spec.mjs)，大屏补充为 [`30-screen-resilience.spec.mjs`](../tests/browser/30-screen-resilience.spec.mjs)。旧 local-demo 的 A–H 表仅保留 Python 历史状态，不能替代当前 Java 验收。
 
-1. 记录构建提交、镜像、证书指纹、版本、环境和健康结果；确认三端演示警示和直接路径/刷新。
-2. A–D 连贯执行：两条有效预警到同一所分配，另一直派走访；部分通过/退回 50%→重提办结100%；大屏0→1→2、待处置2→1→0；走访仅增加1。
-3. E/F/G/H 按独立准备或基线完成后增量执行，保留拒绝前后状态和数字。未提供相应 UI 的行为应记阻塞，不用模拟数据冒充用户操作。
-4. 六个 H5 页面、手机视口/实机、五项必填、无定位、空列表、退出、四专题、30秒自动刷新、地图24小时/60分钟边界、暂无记录/未接入/更新失败逐项留证。
+验收准备与运行（必须使用专用全新虚构卷，不与他人共享）：
 
-| 证据项 | 当前状态 |
-| --- | --- |
-| shell 语法、证书生成/SAN、Compose配置解析、缓存镜像 Nginx `-t` | 已执行；不等于运行栈成功 |
-| 真实 jar、两端 dist 构建与容器启动 | 待迁移分支集成后执行 |
-| 统一 HTTPS 健康与端口隔离运行核对 | 待执行 |
-| A–H、H5六页及大屏补充浏览器验收 | 未执行；不得标记通过 |
-| 云端部署与复验 | 未执行、未授权 |
+```sh
+scripts/demo-reset.sh --confirm-fictional-data
+npm ci
+# 未安装测试浏览器时：npx playwright install chromium
+export ACCEPTANCE_BASE_URL=https://localhost:18443
+# 可选：指向实际存在的本机 Chromium
+# export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/path/to/chromium
+npm run acceptance
+npm run acceptance:report
+```
 
-#97 保持开放直至实际隔离栈与业务验收证据完整。任何栈实现缺口、初始化失败、UI缺页、许可待核实、浏览器失败或未执行项均需保留为阻塞/缺陷，不能以文档完成替代验收。
+以 [tests/browser/README.md](../tests/browser/README.md) 为完整运行约定。测试会修改虚构数据，A–D 必须连续执行；重复运行前重置，不能对共享或真实数据环境执行。自签 HTTPS 在测试隔离 context 中放行，并不关闭系统 TLS 校验。报告目录 `tests/browser/artifacts/` 不入 Git，包含 acceptance.md/json、results.json、HTML、截图和 trace；最终报告需另行保存，下一轮可能覆盖。
+
+验收观察重点：
+
+1. 记录代码提交、构建日志、镜像、证书指纹、环境版本与健康结果，核对三端演示标识和直接路径/刷新。
+2. A–D 连贯执行：两条有效预警到同一所分配，另一直派走访；部分通过/退回 50%→重提办结100%；大屏已处置0→1→2、待处置2→1→0；走访仅增加1。
+3. E–H 核对一人多专题去重与 XLSX 报告、越权拒绝、自审限制、转派失权、真实等待截止后的逾期与按时首次提交，以及跨年待处置口径。
+4. 六个 H5 页面、移动视口/实机覆盖范围、五项必填、无定位、空清单、退出、四专题、30秒刷新、24小时流水/60分钟滚动预警和暂无记录/暂未接入/更新失败逐项记录。桌面 Chromium 手机视口不等于实机验证。
+
+### 当前结果与边界
+
+交付/集成已报告本机 HTTPS 栈启动、`/api/health` 返回 HTTP 200；这只证明当前入口和健康检查可用，不等于业务验收通过。A–H 与跨端补充的首轮浏览器执行仍在进行，最终通过/失败以验收执行者保存的实际报告为准，本文不预填全部通过。
+
+仓库中的 [initial-red.md](../tests/browser/evidence/initial-red.md) / [JSON](../tests/browser/evidence/initial-red.json) 记录的是早期栈未启动时连接被拒绝的真实结果，既不能当当前健康状态，也不是业务通过证据。构建、健康查询、自动化发现测试、私有冒烟与最终统一入口 A–H 各自范围不同，不可相互替代。
+
+**云端没有部署，也未获得授权；上云和复验等待另行授权。本机隔离交付不承诺生产可用。** 本手册不以文档完成代替 #91 / #97 的业务验收，也不替代真实数据安全、备份、高可用、外部访问控制或依赖/原型授权审查。失败、阻塞、跳过、中断与未执行项须原样保留，只有已报告的实际通过才计入通过。
