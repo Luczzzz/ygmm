@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import task_service
 import alert_service
+import screen_service
 
 ROOT = Path(__file__).parent
 DB_PATH = Path(os.environ.get('YGMM_DB', ROOT / 'data' / 'demo.sqlite3'))
@@ -39,6 +40,7 @@ def initialize():
   ''')
   task_service.initialize(db)
   alert_service.initialize(db)
+  screen_service.initialize(db)
   if db.execute('SELECT COUNT(*) FROM departments').fetchone()[0]: return
   depts=[('county','松阳县公安局',None),('station_a','城关派出所','county'),('station_b','西屏派出所','county')]
   db.executemany('INSERT INTO departments VALUES(?,?,?)',depts)
@@ -89,7 +91,9 @@ class Handler(BaseHTTPRequestHandler):
  def fail(self,status,message): self.send(status,{'code':status,'message':message})
  def do_GET(self):
   path=self.request_path()
-  if path in ('/','/admin/','/h5/','/screen/'):
+  if path in ('/screen','/screen/'):
+   return self.send(200,(ROOT/'web'/'screen.html').read_bytes(),'text/html; charset=utf-8')
+  if path in ('/','/admin/','/h5/'):
    page={'/':'admin','/admin/':'admin','/h5/':'h5','/screen/':'screen'}[path]
    return self.send(200,(ROOT/'web'/'index.html').read_bytes().replace(b'__ENTRY__',page.encode()),'text/html; charset=utf-8')
   if path.startswith('/assets/'):
@@ -99,6 +103,7 @@ class Handler(BaseHTTPRequestHandler):
   if path=='/api/health': return self.send(200,{'ok':True,'environment':'演示环境'})
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.screen_request(user,'GET',path): return
   if self.alert_request(user,'GET',path): return
   if self.task_request(user,'GET',path): return
   with connect() as db:
@@ -133,10 +138,17 @@ class Handler(BaseHTTPRequestHandler):
     if user['role']!='system_admin': return self.fail(403,'仅系统管理员可查看审计记录')
     rows=db.execute('SELECT au.id,a.name actor,au.action,au.target_type,au.target_id,au.result,au.created_at FROM audit au LEFT JOIN accounts a ON a.id=au.actor_id ORDER BY au.id DESC LIMIT 200').fetchall()
     return self.send(200,[dict(r) for r in rows])
-   if path=='/api/screen/summary' and user['role']=='screen':
-    count=db.execute('SELECT COUNT(DISTINCT id) FROM persons WHERE active=1').fetchone()[0]
-    return self.send(200,{'people':count,'topics':{t:db.execute('SELECT COUNT(*) FROM persons WHERE active=1 AND topics LIKE ?',('%'+t+'%',)).fetchone()[0] for t in TOPICS},'alerts':'暂未接入','tasks':'暂未接入','environment':'演示环境'})
   return self.fail(404,'未找到')
+ def screen_request(self,user,method,path):
+  if not path.startswith('/api/screen/'): return False
+  try:
+   with connect() as db:
+    db.execute('BEGIN')
+    result=screen_service.route(db,user,method,path,parse_qs(urlparse(self.path).query))
+   self.send(200,result)
+  except task_service.TaskError as exc: self.fail(exc.status,exc.message)
+  except sqlite3.Error: self.fail(503,'大屏数据读取失败，请稍后刷新')
+  return True
  def alert_request(self,user,method,path):
   if not (path in ('/api/alerts','/api/alert-imports') or path.startswith('/api/alerts/') or path.startswith('/api/alert-imports/')): return False
   try:
@@ -182,6 +194,7 @@ class Handler(BaseHTTPRequestHandler):
      return self.send(200,{'token':token,'account':safe_account(row),'environment':'演示环境'})
    user=self.auth()
    if not user: return self.fail(401,'请先登录')
+   if self.screen_request(user,'POST',path): return
    if self.alert_request(user,'POST',path): return
    if self.task_request(user,'POST',path): return
    if path=='/api/logout':
@@ -199,6 +212,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_PUT(self):
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.screen_request(user,'PUT',self.request_path()): return
   if self.alert_request(user,'PUT',self.request_path()): return
   if self.task_request(user,'PUT',self.request_path()): return
   parts=self.path.split('/')
@@ -217,6 +231,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_DELETE(self):
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.screen_request(user,'DELETE',self.request_path()): return
   if self.alert_request(user,'DELETE',self.request_path()): return
   if self.task_request(user,'DELETE',self.request_path()): return
   parts=self.path.split('/')
