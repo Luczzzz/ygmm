@@ -1,7 +1,7 @@
 """Shared SQLite task workflow. Call mutations inside a write transaction."""
 import json
 import secrets
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 TASK_TYPES = {'visit': '日常走访', 'education': '帮扶教育', 'screening': '专项排摸', 'alert': '预警处置'}
 STATUSES = {'pending_assignment': '待分配', 'pending_sign': '待签收', 'pending_feedback': '待反馈', 'pending_review': '待审核', 'returned': '已退回', 'completed': '已办结'}
@@ -64,7 +64,12 @@ def scope(user, alias='t'):
  if user['role']=='officer': return alias+'.officer_id=?', [user['id']]
  raise TaskError(403, '无业务任务权限')
 
-TASK_SELECT = '''SELECT t.*,p.name person_name,p.home_area,p.topics,a.name officer_name,d.name department_name,l.title list_title
+# New means first dispatch within 24h, still awaiting the first-ever signature.
+# Transfer resets signed_at, so immutable sign history must also be checked.
+def new_task_cutoff(): return (datetime.now(timezone.utc)-timedelta(hours=24)).isoformat(timespec='seconds')
+NEW_TASK_SQL = "t.status='pending_sign' AND t.signed_at IS NULL AND t.created_at>=? AND t.created_at<=? AND NOT EXISTS(SELECT 1 FROM task_history h WHERE h.task_id=t.id AND h.action='sign')"
+
+TASK_SELECT = '''SELECT t.*,EXISTS(SELECT 1 FROM task_history h WHERE h.task_id=t.id AND h.action='sign') has_signed,p.name person_name,p.home_area,p.topics,a.name officer_name,d.name department_name,l.title list_title
  FROM tasks t JOIN persons p ON p.id=t.person_id LEFT JOIN accounts a ON a.id=t.officer_id
  JOIN departments d ON d.id=t.department_id JOIN task_lists l ON l.id=t.list_id'''
 
@@ -91,7 +96,10 @@ def task_json(row, user):
  data['can_review'] = can_review(user,data) and data['status']=='pending_review'
  data['can_assign'] = can_route(user,data) and data['status']=='pending_assignment'
  data['can_transfer'] = can_route(user,data) and data['status'] in ('pending_sign','pending_feedback','returned')
- data['is_new'] = data['status']=='pending_sign'
+ data['is_new'] = (data['status']=='pending_sign' and data['signed_at'] is None and not data.pop('has_signed')
+                   and new_task_cutoff() <= data['created_at'] <= stamp())
+ # Always remove the internal history marker, including short-circuited states.
+ data.pop('has_signed',None)
  return data
 
 def detail(db, user, tid):
@@ -219,8 +227,10 @@ def list_tasks(db, user, query):
   elif indicator=='assignable':
    where += " AND t.status='pending_assignment' AND t.dispatch_path='station'"
    if user['role']!='station_lead': where += ' AND 1=0'
-  elif indicator in ('new','returned'):
-   where += ' AND t.status=?'; args.append('pending_sign' if indicator=='new' else 'returned')
+  elif indicator=='new':
+   where += ' AND '+NEW_TASK_SQL; args.extend([new_task_cutoff(),stamp()])
+  elif indicator=='returned':
+   where += " AND t.status='returned'"
   else: raise TaskError(400,'任务标记筛选无效')
  try: page=max(1,int(query.get('pageNum',['1'])[0])); size=min(200,max(1,int(query.get('pageSize',['20'])[0])))
  except ValueError: raise TaskError(400,'分页参数无效')
