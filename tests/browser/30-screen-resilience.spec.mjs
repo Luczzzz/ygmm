@@ -18,7 +18,7 @@ test('Screen: 24h map/feed and rolling 60m differ; missing integration and offli
     await metrics(screen.page, { pending:pending+2 });
     await expect(screen.page.locator('#mapWarnN')).toHaveText(String(recent));
     await expect(screen.page.locator('#mapFeed .fd-row')).toHaveCount(feedRows+1);
-    await expect(screen.page.locator('.screen-map-marker').first()).toBeVisible();
+    await expect(screen.page.locator('.leaflet-marker-icon.screen-map-marker').first()).toBeVisible();
     await expect(screen.page.getByText('暂未接入', { exact:false }).first()).toBeVisible();
     const previousAnnual = await metric(screen.page, 'annual_valid').innerText();
     // Browser offline mode produces a real failed request; no business response is fulfilled or replaced.

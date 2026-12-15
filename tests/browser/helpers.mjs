@@ -59,11 +59,16 @@ export async function createPerson(page, name, { twoTopics = false } = {}) {
   await field(dialog, '所在地区', `${run}虚构片区`);
   await select(dialog, '责任单位', /城关/);
   await select(dialog, '责任民警', /\(officer\)$/);
-  await dialog.getByRole('checkbox', { name: '防性侵', exact: true }).check();
-  if (twoTopics) await dialog.getByRole('checkbox', { name: '其他', exact: true }).check();
+  await dialog.locator('label.el-checkbox').filter({ hasText: /^防性侵$/ }).click();
+  if (twoTopics) await dialog.locator('label.el-checkbox').filter({ hasText: /^其他$/ }).click();
   for (const [topic, categories] of [['防性侵', twoTopics ? ['虚构分类甲', '虚构分类乙'] : ['虚构分类甲']], ...(twoTopics ? [['其他', ['虚构分类丙']]] : [])]) {
     const input = formItem(dialog, `${topic}分类`).getByRole('combobox');
-    for (const category of categories) { await input.fill(category); await input.press('Enter'); }
+    for (const category of categories) {
+      await input.fill(category);
+      await page.getByRole('option', { name: category, exact: true }).click();
+      await expect(formItem(dialog, `${topic}分类`).locator('.el-tag').filter({ hasText: category })).toBeVisible();
+    }
+    await input.press('Escape');
   }
   await dialog.getByRole('button', { name: '保存档案', exact: true }).click();
   await expect(dialog).toBeHidden();
@@ -91,11 +96,11 @@ export async function registerValidAlert(page, name, key, occurred = new Date(Da
 
 export async function dispatch(page, names, title, { alerts = false, station = false, deadline = future() } = {}) {
   await page.goto(adminPath(alerts ? 'alerts' : 'persons'));
-  for (const name of names) await page.getByRole('row').filter({ hasText: name }).getByRole('checkbox').check();
+  for (const name of names) await page.getByRole('row').filter({ hasText: name }).locator('label.el-checkbox').click();
   await page.getByRole('button', { name: alerts ? '下发所选有效预警' : '下发所选档案任务', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: alerts ? '下发预警主处置任务' : '从档案下发任务', exact: true });
   await field(dialog, '清单名称', title);
-  if (station) await dialog.getByRole('radio', { name: '按所属派出所下发（所负责人分配并审核）', exact: true }).check();
+  if (station) await dialog.locator('label.el-radio').filter({ hasText: '按所属派出所下发（所负责人分配并审核）' }).click();
   else for (const name of names) await select(dialog, name, /\(officer\)$/);
   await field(dialog, '办理要求', `${title}，请记录虚构核查结果`);
   await dateField(dialog, '截止时间', deadline);
@@ -109,6 +114,7 @@ export async function openTask(page, name, title) {
   await expect(row).toHaveCount(1);
   await row.getByRole('button', { name: new RegExp(name) }).click();
   await expect(page).toHaveURL(/\/business\/tasks\//);
+  await expect(page.getByRole('heading', { name: new RegExp(name) })).toBeVisible();
   return decodeURIComponent(new URL(page.url()).pathname.split('/').at(-1));
 }
 export async function assign(page, name, title, officer) {
