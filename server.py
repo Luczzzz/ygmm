@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import task_service
+import alert_service
 
 ROOT = Path(__file__).parent
 DB_PATH = Path(os.environ.get('YGMM_DB', ROOT / 'data' / 'demo.sqlite3'))
@@ -37,6 +38,7 @@ def initialize():
    CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,account_id TEXT NOT NULL REFERENCES accounts(id),expires_at INTEGER NOT NULL);
   ''')
   task_service.initialize(db)
+  alert_service.initialize(db)
   if db.execute('SELECT COUNT(*) FROM departments').fetchone()[0]: return
   depts=[('county','松阳县公安局',None),('station_a','城关派出所','county'),('station_b','西屏派出所','county')]
   db.executemany('INSERT INTO departments VALUES(?,?,?)',depts)
@@ -97,6 +99,7 @@ class Handler(BaseHTTPRequestHandler):
   if path=='/api/health': return self.send(200,{'ok':True,'environment':'演示环境'})
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.alert_request(user,'GET',path): return
   if self.task_request(user,'GET',path): return
   with connect() as db:
    if path=='/api/me': return self.send(200,{'account':safe_account(user),'environment':'演示环境'})
@@ -134,6 +137,20 @@ class Handler(BaseHTTPRequestHandler):
     count=db.execute('SELECT COUNT(DISTINCT id) FROM persons WHERE active=1').fetchone()[0]
     return self.send(200,{'people':count,'topics':{t:db.execute('SELECT COUNT(*) FROM persons WHERE active=1 AND topics LIKE ?',('%'+t+'%',)).fetchone()[0] for t in TOPICS},'alerts':'暂未接入','tasks':'暂未接入','environment':'演示环境'})
   return self.fail(404,'未找到')
+ def alert_request(self,user,method,path):
+  if not (path in ('/api/alerts','/api/alert-imports') or path.startswith('/api/alerts/') or path.startswith('/api/alert-imports/')): return False
+  try:
+   data=self.json_body() if method=='POST' else None
+   if data is not None and not isinstance(data,dict): raise task_service.TaskError(400,'请求须为 JSON 对象')
+   with connect() as db:
+    db.execute('BEGIN IMMEDIATE')
+    result=alert_service.route(db,user,method,path,data,parse_qs(urlparse(self.path).query))
+   if result is None: self.fail(404,'未找到')
+   else: self.send(200,result)
+  except task_service.TaskError as exc: self.fail(exc.status,exc.message)
+  except (ValueError,TypeError) as exc: self.fail(400,str(exc) or '请求数据无效')
+  except sqlite3.IntegrityError: self.fail(409,'记录已变化或来源重复，请刷新后核对')
+  return True
  def task_request(self,user,method,path):
   if not (path in ('/api/task-lists','/api/tasks','/api/dictionaries','/api/task-officers') or path.startswith('/api/tasks/')): return False
   try:
@@ -165,6 +182,7 @@ class Handler(BaseHTTPRequestHandler):
      return self.send(200,{'token':token,'account':safe_account(row),'environment':'演示环境'})
    user=self.auth()
    if not user: return self.fail(401,'请先登录')
+   if self.alert_request(user,'POST',path): return
    if self.task_request(user,'POST',path): return
    if path=='/api/logout':
     token=self.headers.get('Authorization','').removeprefix('Bearer ').strip()
@@ -181,6 +199,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_PUT(self):
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.alert_request(user,'PUT',self.request_path()): return
   if self.task_request(user,'PUT',self.request_path()): return
   parts=self.path.split('/')
   if len(parts)==4 and parts[:3]==['','api','persons']:
@@ -198,6 +217,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_DELETE(self):
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.alert_request(user,'DELETE',self.request_path()): return
   if self.task_request(user,'DELETE',self.request_path()): return
   parts=self.path.split('/')
   if len(parts)==4 and parts[:3]==['','api','persons']:
