@@ -1,0 +1,629 @@
+{
+  "config": {
+    "argv": [
+      "/home/luc078500/.nvm/versions/node/v24.18.0/bin/node",
+      "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/browser/playwright.config.mjs",
+      "--grep-invert",
+      "System administration:|Account lifecycle:|Embedded permissions:",
+      "--max-failures=1"
+    ],
+    "configFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/playwright.config.mjs",
+    "rootDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.mjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "tests/browser/artifacts/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "tests/browser/artifacts/html",
+          "open": "never"
+        }
+      ],
+      [
+        "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/evidence-reporter.mjs",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "00-entrypoints.spec.mjs",
+      "file": "00-entrypoints.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "admin: deployed HTTPS entry shows demonstration identity and supports refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1034,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T20:57:41.365Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19f4be762fa0dd5e82f4-8938e9fa06953b2b8162",
+          "file": "00-entrypoints.spec.mjs",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "h5: deployed HTTPS entry shows demonstration identity and supports refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T20:57:42.738Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19f4be762fa0dd5e82f4-f39b7a3ce0e611f86f33",
+          "file": "00-entrypoints.spec.mjs",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "screen: deployed HTTPS entry shows demonstration identity and supports refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 621,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T20:57:43.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19f4be762fa0dd5e82f4-6a346edf604b3362b376",
+          "file": "00-entrypoints.spec.mjs",
+          "line": 4,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "10-main-flow.spec.mjs",
+      "file": "10-main-flow.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "A–D: station warning list and direct visit update the same screen after review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 134981,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Fresh demo baseline: no warnings, pending backlog, visits or officer tasks",
+                      "duration": 1265
+                    },
+                    {
+                      "title": "A: county verifies two current-year warnings and dispatches one station list plus one direct visit",
+                      "duration": 33503
+                    },
+                    {
+                      "title": "B: five required fields; feedback without geolocation is pending, one approval and one return produce 50%",
+                      "duration": 25963
+                    },
+                    {
+                      "title": "C: returned feedback gets a second version; completed sibling and totals remain stable under repeated review attempt",
+                      "duration": 30351
+                    },
+                    {
+                      "title": "D: county approves direct visit, screen adds one visit and warnings stay at two",
+                      "duration": 30249
+                    }
+                  ],
+                  "startTime": "2026-12-15T20:57:43.904Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "officer-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer-h5-0-51b936061b2a81b2857e4d5e737b40f2be71c889.png"
+                    },
+                    {
+                      "name": "officer2-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer2-h5-0-09ff2ee91c8f0dcd4f03398cba821a807eaf0ef2.png"
+                    },
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/county-admin-0-a411171c0582898b33ab24ff58d662885777c115.png"
+                    },
+                    {
+                      "name": "officer3-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer3-h5-0-0299d2e8fd6d0181ffbb546f674bc85e1779a92e.png"
+                    },
+                    {
+                      "name": "station-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/station-admin-0-1552cc9d941b7cab29d72deee4afdc3732e9f2af.png"
+                    },
+                    {
+                      "name": "screen-screen-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/screen-screen-0-c3ca0d347518e85d46947760ad63e322b532b385.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b5921d3ec7631a8acb7-d5ad30c09b15bc33eda4",
+          "file": "10-main-flow.spec.mjs",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "20-additional-scenarios.spec.mjs",
+      "file": "20-additional-scenarios.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E: multi-topic person counts once per scope; duplicate XLSX reports line and preserves original",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T20:59:58.921Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-E--e67a2-line-and-preserves-original/attachments/county-admin-0-30ce0d51185dd7e1085c1f21ca452dfab29664a0.png"
+                    },
+                    {
+                      "name": "screen-screen-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-E--e67a2-line-and-preserves-original/attachments/screen-screen-0-17e6b40864585cc59bacb3f2cf15977e4b159882.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92060b213df7528743fd-c3e3c2f940b069e0e414",
+          "file": "20-additional-scenarios.spec.mjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "F: non-assignee, screen and self-review attempts cannot expose or change another task",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14078,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:00:12.455Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "officer3-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/officer3-h5-0-7820fa3d82960e0d2c0521585b34f4a9983d3c8b.png"
+                    },
+                    {
+                      "name": "officer-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/officer-h5-0-9b55822d34cc250e1e5486fa4ea30038b5eaa743.png"
+                    },
+                    {
+                      "name": "screen-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/screen-h5-0-f5a56b3587cde6d35056eb98f5c9c13d6479c7c3.png"
+                    },
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/county-admin-0-3db9375db30a3f357f5d732870c665398b5a6983.png"
+                    },
+                    {
+                      "name": "sysadmin-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/sysadmin-admin-0-d1b7f8b57eaf84384c4dceba6bbbadbf5f37b589.png"
+                    },
+                    {
+                      "name": "screen-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/screen-admin-0-69705b8a414bd2d5e99217b1084cd746cccd9b2f.png"
+                    },
+                    {
+                      "name": "screen-screen-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/screen-screen-0-da15debff668e23fe1c883e64cd08a13e77b3932.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92060b213df7528743fd-1dbb4e08f6fd1809966b",
+          "file": "20-additional-scenarios.spec.mjs",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "G: transferred task remains in department, old assignee loses access; only late first submission is overdue",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18627,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: '任务暂不可查看', exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: '任务暂不可查看', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: '任务暂不可查看', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: '任务暂不可查看', exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: '任务暂不可查看', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: '任务暂不可查看', exact: true })\u001b[22m\n\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:149:78\n    at sessionsFor (/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:10:5)\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:128:3",
+                    "location": {
+                      "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs",
+                      "column": 78,
+                      "line": 149
+                    },
+                    "snippet": "  147 |     await expect(station.getByText(`原因：${run}虚构排班调整`, { exact: false })).toBeVisible();\n  148 |     await old.reload();\n> 149 |     await expect(old.getByRole('heading', { name: '任务暂不可查看', exact: true })).toBeVisible();\n      |                                                                              ^\n  150 |     await expect(old.getByRole('button', { name: '签收任务', exact: true })).toHaveCount(0);\n  151 |     await expect.poll(() => Date.now(), { timeout: 50_000, intervals: [1000] }).toBeGreaterThan(new Date(deadline).getTime() + 1000);\n  152 |     await h5Submit(next, late, `${run}截止后仍正常提交`);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs",
+                        "column": 78,
+                        "line": 149
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: '任务暂不可查看', exact: true })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: '任务暂不可查看', exact: true }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: '任务暂不可查看', exact: true })\u001b[22m\n\n\n  147 |     await expect(station.getByText(`原因：${run}虚构排班调整`, { exact: false })).toBeVisible();\n  148 |     await old.reload();\n> 149 |     await expect(old.getByRole('heading', { name: '任务暂不可查看', exact: true })).toBeVisible();\n      |                                                                              ^\n  150 |     await expect(old.getByRole('button', { name: '签收任务', exact: true })).toHaveCount(0);\n  151 |     await expect.poll(() => Date.now(), { timeout: 50_000, intervals: [1000] }).toBeGreaterThan(new Date(deadline).getTime() + 1000);\n  152 |     await h5Submit(next, late, `${run}截止后仍正常提交`);\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:149:78\n    at sessionsFor (/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:10:5)\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs:128:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:00:26.555Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "station-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/station-admin-0-6916aa0fdd62df7125c41bd4e16cdddb0402ae98.png"
+                    },
+                    {
+                      "name": "officer3-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/officer3-h5-0-08bbf50120a4d6ba8a04e5cd752ee147dd6e0cce.png"
+                    },
+                    {
+                      "name": "officer-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/officer-h5-0-ef5de06ce038f421a7fcfeb7d3786fbfae5030aa.png"
+                    },
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/county-admin-0-f531d6b547f7ae791c4f5e42b7e0506c72b5bbfb.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/test-failed-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/20-additional-scenarios.spec.mjs",
+                    "column": 78,
+                    "line": 149
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "92060b213df7528743fd-b5ec0ef63eacaced96b0",
+          "file": "20-additional-scenarios.spec.mjs",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "H: last-year backlog adds pending only; duplicate and invalid warnings do not affect annual metrics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "92060b213df7528743fd-00bc83d7622dbddfdfa1",
+          "file": "20-additional-scenarios.spec.mjs",
+          "line": 167,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "30-screen-resilience.spec.mjs",
+      "file": "30-screen-resilience.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Screen: 24h map/feed and rolling 60m differ; missing integration and offline refresh do not become zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "489e54745599c40a0287-b040d7ccbc80696b4ce2",
+          "file": "30-screen-resilience.spec.mjs",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs",
+      "file": "40-review-regressions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Profile protection: masked notes survive unrelated edits, explicit clear removes them, manual duplicates never overwrite",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e58a87737412340da2a7-b2ccedf42f40c8ad5176",
+          "file": "40-review-regressions.spec.mjs",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "H5: list selector includes the older assigned list beyond the first 200 tasks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e58a87737412340da2a7-af082b385509b4d2c050",
+          "file": "40-review-regressions.spec.mjs",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-15T20:57:40.818Z",
+    "duration": 184957.198,
+    "expected": 6,
+    "skipped": 4,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

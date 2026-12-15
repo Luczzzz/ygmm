@@ -1,0 +1,193 @@
+{
+  "config": {
+    "argv": [
+      "/home/luc078500/.nvm/versions/node/v24.18.0/bin/node",
+      "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/browser/playwright.config.mjs",
+      "--grep",
+      "H: last-year|H5: list selector",
+      "--max-failures=1"
+    ],
+    "configFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/playwright.config.mjs",
+    "rootDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.mjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/html",
+          "open": "never"
+        }
+      ],
+      [
+        "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/evidence-reporter.mjs",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "20-additional-scenarios.spec.mjs",
+      "file": "20-additional-scenarios.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "H: last-year backlog adds pending only; duplicate and invalid warnings do not affect annual metrics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:04:52.201Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screen-screen-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/screen-screen-0-dcca26d5ce60e013ceeb06f5ec85da6c2a3eb2c4.png"
+                    },
+                    {
+                      "name": "county-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/county-admin-0-5222ca419236701065126162529600a5b411cf4d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92060b213df7528743fd-00bc83d7622dbddfdfa1",
+          "file": "20-additional-scenarios.spec.mjs",
+          "line": 167,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs",
+      "file": "40-review-regressions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "H5: list selector includes the older assigned list beyond the first 200 tasks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2774,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:05:29.148Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "officer2-h5-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/40-review-regressions-H5-l-37238--beyond-the-first-200-tasks/attachments/officer2-h5-0-3798fa49a7c3b559d156769f836a687a02f3718a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e58a87737412340da2a7-af082b385509b4d2c050",
+          "file": "40-review-regressions.spec.mjs",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T21:04:51.786Z",
+    "duration": 40260.575000000004,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -8,6 +8,7 @@ export default class EvidenceReporter {
     if (step.category !== 'test.step') return;
     const entries = this.steps.get(test.id) || [];
     entries.push({ title: step.title, status: step.error ? 'failed' : 'passed', durationMs: step.duration, error: step.error?.message });
+    console.log(`  [acceptance step ${step.error ? 'FAILED' : 'passed'}] ${step.title} (${step.duration}ms)`);
     this.steps.set(test.id, entries);
   }
   onTestEnd(test, result) {
