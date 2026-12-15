@@ -11,6 +11,7 @@ async function login(page, account = county) {
   await page.getByPlaceholder("账号", { exact: true }).fill(account.username);
   await page.getByPlaceholder("密码", { exact: true }).fill(account.password);
   await page.getByRole("button", { name: "登 录", exact: true }).click();
+  await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
   await expect(
     page.getByText("演示环境 · 全部为虚构数据", { exact: true }),
   ).toBeVisible();
