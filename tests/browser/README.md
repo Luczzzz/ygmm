@@ -42,6 +42,11 @@ npm run acceptance -- --grep 'admin: deployed'
 | G | Pending-sign reassignment with reason/history; original assignee loses detail/sign access; new assignee submits after actual deadline and retains overdue; on-time first submission reviewed late stays non-overdue |
 | H | Public API prepares previous-year valid, duplicate and invalid records; browser pending +1, annual valid/completed/rate unchanged; filtered duplicate/invalid rows excluded and reason visible |
 | Supplement | Three HTTPS demo identities and reload; four topics; 24h feed vs rolling60m; missing integration label; actual browser offline refresh error preserving values, recovery, screen logout |
+| Review regressions | Notes masked/preserved/explicitly cleared; duplicate create/update rejected with actionable Chinese reason; assigned-list selector beyond 200 tasks |
+| System/account | Ordinary sysadmin department/role/dictionary/user UI CRUD; restricted new user; password change/old rejection/new login/logout; optional-department account does not break business |
+| Embedded grants | Isolated county role temporarily person-only, then alert-only: nested records hidden; authorized audit fields masked; original grants always restored in finally |
+
+The last embedded-permission test temporarily narrows **only the isolated demo county role** through authenticated public RuoYi system APIs. It restores original menu grants in `finally`. This mutation is approved for the local dedicated test deployment only; never run it on a shared demo or production accounts. All other system fixtures are synthetic and named uniquely.
 
 ## Evidence and honesty
 

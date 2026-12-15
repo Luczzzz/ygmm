@@ -1,0 +1,99 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T21:15:42.163Z",
+  "baseURL": "https://localhost:18443",
+  "status": "passed",
+  "scenarios": {
+    "A": "not-run",
+    "B": "not-run",
+    "C": "not-run",
+    "D": "not-run",
+    "E": "not-run",
+    "F": "not-run",
+    "G": "not-run",
+    "H": "not-run"
+  },
+  "tests": [
+    {
+      "title": "50-system-administration.spec.mjs > System administration: ordinary sysadmin manages departments, roles, dictionary and user through real RuoYi pages",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 23441,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "accept_mxp7a3bk-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/accept-mxp7a3bk-admin-0-03e64216d78767b232d46aef57345fe1e686c803.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "sysadmin-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/sysadmin-admin-0-a840fae4b68c9a310913c9869a267145e331092a.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "50-system-administration.spec.mjs > Account lifecycle: disposable officer changes password, old login fails, new login works and logout protects details",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 2148,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "pwd_mxp7ahjk-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-A-4fac2-and-logout-protects-details/attachments/pwd-mxp7ahjk-h5-0-75339d63a1ad272ad991238d634204a17ecd7a75.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "55-null-department.spec.mjs > Optional department: a legitimate unassigned account does not break login or county business",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 3724,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "nodept_mxp7aj83-h5-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/55-null-department-Optiona-224cd-ak-login-or-county-business/attachments/nodept-mxp7aj83-h5-0-03106f78ca34ccdbec052658be1372fc370dce57.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/55-null-department-Optiona-224cd-ak-login-or-county-business/attachments/county-admin-0-f45b37bf87f1c3b9a1eff2b44c09b3024012cb50.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "60-embedded-permissions.spec.mjs > Embedded permissions: person-only and alert-only readers cannot see nested task/alert data; authorized audit is masked",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 8055,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/60-embedded-permissions-Em-064f5--authorized-audit-is-masked/attachments/county-admin-0-5e25cb044cb0b026fb744edaf0b6ff3e7a4faa3c.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/60-embedded-permissions-Em-064f5--authorized-audit-is-masked/attachments/county-admin-0-5e25cb044cb0b026fb744edaf0b6ff3e7a4faa3c.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/60-embedded-permissions-Em-064f5--authorized-audit-is-masked/attachments/county-admin-0-5e25cb044cb0b026fb744edaf0b6ff3e7a4faa3c.png",
+          "contentType": "image/png"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}

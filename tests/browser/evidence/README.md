@@ -15,11 +15,14 @@ Target: `https://localhost:18443`, real Nginx → RuoYi Java/MySQL/Redis + Vue3 
 | H5 older list after 200 newer tasks | passed | `h-pagination/acceptance.json` |
 | Screen 24h/60m/offline/missing-integration/recovery/logout | passed | `supplement-run1/acceptance.json` |
 | Notes preservation + explicit clear, duplicate create/update reason | passed after real Axios-error product fix | `admin-run1/acceptance.json` |
-| Password lifecycle | passed: change password, reject old password, accept new password, logout | `system-run3/acceptance.json` |
-| System CRUD | still under test; department/role/dictionary CRUD and user create/edit exercised, test not yet passed | `system-run1`…`system-run3` |
-| Optional department + embedded permissions/audit | not yet passed; null-department account triggered real backend HTTP 500 before grants changed; product fix pending | `system-run2` / `system-run3` |
+| Password lifecycle | passed: change password, reject old password, accept new password, logout | `system-final/acceptance.json` |
+| System CRUD | passed: real UI department/role create/delete, dictionary/user create/edit/delete, newly assigned user login and restricted scope | `system-final/acceptance.json` |
+| Optional department | passed after real null-pointer product fix; user remains present while county business is exercised, deleted only afterwards | `system-final/acceptance.json` |
+| Embedded permissions/audit | passed: person-only/alert-only nested data hidden, authorized masked audit UI; original county grants restored in finally | `system-final/acceptance.json` |
 
 `core-run1` was stopped after G failed because its test reloaded the wrong own task instead of navigating to the transferred task. That test was corrected to use the real authorized browser detail URL; `gh-run1` then executed G successfully. `gh-run1` H stopped on a test-side asynchronous query-render race (four old rows); corrected count-wait allowed `h-pagination` to execute H successfully. These original failed statuses are retained, not rewritten as passes.
+
+All 15 defined tests have now executed successfully across the split runs above. This is not yet a claim that a single consolidated run passed. The product business version was `46754f9` for initial clean A–F, with request-error frontend fix `58e28b1` for notes/duplicates and null-department backend fix `d87282d` for the final four. No database reset occurred between split reruns after the initial fresh A–D baseline.
 
 Earlier rounds (`initial-red`, `round1`…`round5`, `diagnostic-bc`, `diagnostic-d`) document deployment startup and test-interface integration. Diagnostic continuations were explicitly not clean A–D acceptance passes. The later fresh-baseline `core-run1` is the actual A–D evidence.
 
