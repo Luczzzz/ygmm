@@ -1,0 +1,5 @@
+# Local synthetic demo data and browser profiles
+.local-demo/
+data/*.sqlite3*
+__pycache__/
+*.pyc
