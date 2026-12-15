@@ -24,7 +24,14 @@ public class BusinessController {
  @RequestMapping({"/persons","/persons/**","/departments","/accounts","/audit","/imports","/imports/**","/dictionaries","/task-officers","/task-lists","/tasks","/tasks/**","/alerts","/alerts/**","/alert-imports","/alert-imports/**","/screen/**"})
  @Transactional(rollbackFor=Exception.class)
  public Object route(HttpServletRequest request,@RequestBody(required=false) JSONObject body,@RequestParam Map<String,String> q){
-  s.lock();JSONObject a=s.actor(),data=body==null?new JSONObject():body;String path=request.getRequestURI(),method=request.getMethod();String[] parts=path.substring(1).split("/");boolean get=method.equals("GET"),post=method.equals("POST");
+  s.lock();JSONObject a=s.actor(),data=body==null?new JSONObject():JSON.parseObject(JSON.toJSONString(body));String path=request.getRequestURI(),method=request.getMethod();String[] parts=path.substring(1).split("/");boolean get=method.equals("GET"),post=method.equals("POST");
+  String grant=null;
+  if(path.startsWith("/screen/"))grant="ygmm:screen:read";
+  else if(parts[0].equals("persons")||parts[0].equals("imports"))grant=get&&!path.contains("template")?"ygmm:person:read":"ygmm:person:write";
+  else if(parts[0].equals("alerts")||parts[0].equals("alert-imports"))grant=get&&!path.contains("template")?"ygmm:alert:read":path.endsWith("dispatch")?"ygmm:task:dispatch":"ygmm:alert:write";
+  else if(parts[0].equals("tasks")||path.equals("/task-lists"))grant=get?"ygmm:task:read":path.endsWith("assign")||path.endsWith("transfer")?"ygmm:task:assign":path.endsWith("review")?"ygmm:task:review":path.equals("/task-lists")?"ygmm:task:dispatch":"ygmm:task:handle";
+  else if(path.equals("/audit")&&s.role(a,"county_admin"))grant="ygmm:audit:read";
+  if(grant!=null)s.permission(grant);
   if(path.startsWith("/screen/")){check(get,405,"大屏接口只读");return screen.query(a,parts[1],q);}
   if(path.equals("/departments")&&get){check(s.role(a,"county_admin")||s.role(a,"system_admin"),403,"无权查看组织");return s.departments();}
   if(path.equals("/accounts")&&get){check(s.role(a,"system_admin"),403,"仅系统管理员可管理账号");return s.accounts();}
