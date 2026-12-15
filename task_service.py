@@ -77,6 +77,9 @@ def get_task(db, user, tid):
 def can_review(user, task):
  return user['id'] != task['officer_id'] and ((task['dispatch_path']=='direct' and user['role']=='county_admin') or (task['dispatch_path']=='station' and user['role']=='station_lead' and task['department_id']==user['department_id']))
 
+def can_route(user, task):
+ return user['role']=='station_lead' and task['department_id']==user['department_id'] and task['dispatch_path']=='station'
+
 def task_json(row, user):
  data = dict(row)
  data['topics'] = json.loads(data['topics'])
@@ -86,6 +89,9 @@ def task_json(row, user):
  data['can_sign'] = user['id']==data['officer_id'] and data['status']=='pending_sign'
  data['can_feedback'] = user['id']==data['officer_id'] and data['status'] in ('pending_feedback','returned')
  data['can_review'] = can_review(user,data) and data['status']=='pending_review'
+ data['can_assign'] = can_route(user,data) and data['status']=='pending_assignment'
+ data['can_transfer'] = can_route(user,data) and data['status'] in ('pending_sign','pending_feedback','returned')
+ data['is_new'] = data['status']=='pending_sign'
  return data
 
 def detail(db, user, tid):
@@ -139,6 +145,23 @@ def create_task_list(db, user, data):
 
 def mutate_task(db, user, tid, action, data):
  task = get_task(db,user,tid)
+ if action in ('assign','transfer'):
+  if not can_route(user,task): raise TaskError(403,'仅本所负责人可分配或转派下发到所的任务')
+  allowed = ('pending_assignment',) if action=='assign' else ('pending_sign','pending_feedback','returned')
+  if task['status'] not in allowed: raise TaskError(409,'当前状态不可分配或转派；待审核须先完成审核，已办结记录受保护')
+  # The responsibility department and original review path never change here.
+  officer = required(data,'officer_id',100)
+  target = db.execute("SELECT id,name FROM accounts WHERE id=? AND role='officer' AND department_id=? AND active=1",(officer,task['department_id'])).fetchone()
+  if not target: raise TaskError(400,'责任民警须为本所的在用民警')
+  if officer==task['officer_id']: raise TaskError(409,'请选择与原承办人不同的责任民警')
+  if action=='transfer' and 'expected_officer_id' in data and data['expected_officer_id']!=task['officer_id']:
+   raise TaskError(409,'承办人已变化，请刷新后转派')
+  reason = required(data,'reason',2000) if action=='transfer' else ''
+  when = stamp()
+  db.execute("UPDATE tasks SET officer_id=?,status='pending_sign',signed_at=NULL,updated_at=? WHERE id=?",(officer,when,tid))
+  history(db,user,tid,action,details={'old_officer_id':task['officer_id'],'old_officer_name':task['officer_name'],
+   'new_officer_id':officer,'new_officer_name':target['name'],'reason':reason,'previous_status':task['status'],'transferred_at':when})
+  return
  if action=='sign':
   if user['role']!='officer' or task['officer_id']!=user['id']: raise TaskError(403,'仅承办民警可签收')
   if task['status']!='pending_sign': raise TaskError(409,'任务已签收或当前状态不可签收')
@@ -182,6 +205,23 @@ def list_tasks(db, user, query):
   value = query.get(key,[''])[0]
   if value:
    where += ' AND t.'+key+'=?'; args.append(value)
+ indicator = query.get('indicator',[''])[0]
+ if indicator:
+  if indicator=='overdue':
+   where += ' AND COALESCE(t.first_submitted_at,?)>t.deadline'; args.append(stamp())
+  elif indicator=='todo':
+   where += " AND t.status IN ('pending_sign','pending_feedback','returned')"
+  elif indicator=='reviewable':
+   where += " AND t.status='pending_review' AND t.officer_id!=?"; args.append(user['id'])
+   if user['role']=='county_admin': where += " AND t.dispatch_path='direct'"
+   elif user['role']=='station_lead': where += " AND t.dispatch_path='station'"
+   else: where += ' AND 1=0'
+  elif indicator=='assignable':
+   where += " AND t.status='pending_assignment' AND t.dispatch_path='station'"
+   if user['role']!='station_lead': where += ' AND 1=0'
+  elif indicator in ('new','returned'):
+   where += ' AND t.status=?'; args.append('pending_sign' if indicator=='new' else 'returned')
+  else: raise TaskError(400,'任务标记筛选无效')
  try: page=max(1,int(query.get('pageNum',['1'])[0])); size=min(200,max(1,int(query.get('pageSize',['20'])[0])))
  except ValueError: raise TaskError(400,'分页参数无效')
  total = db.execute('SELECT COUNT(*) FROM tasks t WHERE '+where,args).fetchone()[0]
@@ -190,13 +230,16 @@ def list_tasks(db, user, query):
 
 def list_summaries(db,user):
  where,args=scope(user)
- rows=db.execute('SELECT t.list_id,l.title,l.created_at,t.status,t.department_id FROM tasks t JOIN task_lists l ON l.id=t.list_id WHERE '+where+' ORDER BY l.created_at DESC',args).fetchall()
+ rows=db.execute('SELECT t.list_id,l.title,l.created_at,t.status,t.department_id,d.name department_name FROM tasks t JOIN departments d ON d.id=t.department_id JOIN task_lists l ON l.id=t.list_id WHERE '+where+' ORDER BY l.created_at DESC',args).fetchall()
  result={}
  for r in rows:
   item=result.setdefault(r['list_id'],{'id':r['list_id'],'title':r['title'],'created_at':r['created_at'],'total':0,'completed':0,'states':{s:0 for s in STATUSES},'departments':{}})
   item['total']+=1; item['states'][r['status']]+=1; item['completed']+=r['status']=='completed'
-  counts=item['departments'].setdefault(r['department_id'],{'total':0,'completed':0}); counts['total']+=1; counts['completed']+=r['status']=='completed'
- for item in result.values(): item['completion_rate']=round(item['completed']/item['total']*100,2)
+  counts=item['departments'].setdefault(r['department_id'],{'name':r['department_name'],'total':0,'completed':0,'states':{s:0 for s in STATUSES}})
+  counts['total']+=1; counts['completed']+=r['status']=='completed'; counts['states'][r['status']]+=1
+ for item in result.values():
+  item['completion_rate']=round(item['completed']/item['total']*100,2)
+  for counts in item['departments'].values(): counts['completion_rate']=round(counts['completed']/counts['total']*100,2)
  return list(result.values())
 
 def route(db,user,method,path,data=None,query=None):
