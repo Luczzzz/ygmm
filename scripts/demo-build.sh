@@ -10,8 +10,7 @@ if [[ -n "${MAVEN_REPO:-}" ]]; then
   maven_args=("-Dmaven.repo.local=$MAVEN_REPO" "${maven_args[@]}")
 fi
 mvn "${maven_args[@]}"
-node_major=$(node -p 'process.versions.node.split(".")[0]')
-[[ "$node_major" == 22 ]] || { echo 'Frontend build requires Node 22 LTS.' >&2; exit 1; }
+node -e 'const [major, minor] = process.versions.node.split(".").map(Number); if (!((major === 22 && minor >= 12) || major >= 24)) { console.error("Frontend build requires Node 22.12+ or Node 24+"); process.exit(1); }'
 (cd admin && npm ci && npm run build:prod -- --base=/admin/)
 (cd h5 && npm ci && npm run build)
 for file in backend/ruoyi-admin/target/ruoyi-admin.jar admin/dist/index.html h5/dist/index.html; do
