@@ -74,6 +74,6 @@ networks:
   data:
     internal: true
   app:
-    internal: true
+    driver: bridge
 volumes:
   mysql-data:
