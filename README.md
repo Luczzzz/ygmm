@@ -1,6 +1,8 @@
 # 阳光沐苗 · 三端演示
 
-已有 Python 基线的隔离启动、停止、重置、账号、A–H 验收与缺口见 [本地演示运行手册](docs/local-demo.md)，许可与原型来源见 [第三方声明](THIRD_PARTY_NOTICES.md)。浏览器验收尚未执行；目标 Java/Vue/Vant 栈打包另行接入。
+目标 Java/Vue3/Vant 栈的 Docker Compose、同源本机 HTTPS（默认 `https://localhost:18443`）、构建和重置步骤见 [部署运行手册](docs/deployment.md)。须集成 backend/admin/h5 与大屏适配后构建；运行状态和浏览器验收以该手册及实际证据为准。未部署云端，#97 尚待完整验收。
+
+已有 Python 基线的隔离启动、停止、重置、账号、A–H 验收与缺口见 [本地演示运行手册](docs/local-demo.md)，许可与原型来源见 [第三方声明](THIRD_PARTY_NOTICES.md)。Python 基线浏览器验收尚未执行。以下为保留的旧基线说明。
 
 使用 Python 3.10+ 标准库和 SQLite，无需安装依赖。所有初始化数据均为虚构数据，禁止录入真实未成年人信息。
 

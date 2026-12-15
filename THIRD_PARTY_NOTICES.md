@@ -17,3 +17,9 @@ Python 基线使用 Python 3.10+ 标准库，没有 pip 依赖；XLSX 基于 `zi
 - 当前交付源码不捆绑 CPython、SQLite 二进制，也不包含 RuoYi、Vue、Vant、ECharts 或 Leaflet 的第三方运行时代码。规格提到某组件不代表本基线已引入或获得其许可。
 
 仓库未见项目整体 LICENSE；本说明不替项目选择许可证。后续实际引入的框架、容器镜像和依赖必须按真实来源补充许可材料，不把本地示意地图的作者说明扩展为整个原型的授权证明。
+
+## 目标栈打包时保留的声明
+
+T06 的 Dockerfile 在构建实际迁移分支时，保留 `backend/LICENSE`（RuoYi 后端）、`admin/LICENSE`（管理端）和 `h5/LICENSE`（H5 项目及其上游说明）。Nginx 同时发布这些文件于 `/notices/`，大屏 `web/vendor/` 整目录（含其中的许可证）复制到 `/assets/vendor/`。各迁移模块的实际作者、来源、版本和第三方要求以各自文件及锁文件为准，不能用本文件取代上游原文。
+
+运行时镜像使用 MySQL 8.4.3、Redis 7.4.1、Nginx 1.27.3 和 Eclipse Temurin 17 JRE Jammy；镜像中原有许可文件不被删除。这些组件分别有自己的许可条件（尤其 MySQL/Redis/Java 运行时并非统一 MIT），发行镜像时须保留对应镜像与上游声明。T06 不把所有依赖重新授予同一种许可证。构建依赖由 Maven/npm 解析并由各模块锁定；完整依赖许可核对及大屏原型来源待确认事项仍须追踪。
