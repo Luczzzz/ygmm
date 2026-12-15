@@ -31,12 +31,12 @@ public class BusinessStore {
     static final Map<String,String> STATES=Map.of("pending_assignment","待分配","pending_sign","待签收","pending_feedback","待反馈","pending_review","待审核","returned","已退回","completed","已办结");
     static final Map<String,String> TYPES=Map.of("visit","日常走访","education","帮扶教育","screening","专项排摸","alert","预警处置");
     static final Map<String,String> ROLES=Map.of("system_admin","系统管理员","county_admin","县局业务管理员","station_lead","派出所负责人","officer","责任民警","screen","大屏展示账号");
-    static String deptId(long id){return id==100?"county":id==101?"station_a":id==102?"station_b":Long.toString(id);}
+    static String deptId(Long id){if(id==null)return "";return id==100?"county":id==101?"station_a":id==102?"station_b":Long.toString(id);}
     static String userId(long id){return switch((int)id){case 100->"admin";case 101->"county-user";case 102->"station-user";case 103->"officer-user";case 104->"screen-user";case 105->"officer-b-user";case 106->"officer-peer-user";default->Long.toString(id);};}
     public JSONObject account(SysUser user){
         String role="";
         if(user.getRoles()!=null)for(SysRole r:user.getRoles())if(ROLES.containsKey(r.getRoleKey())&&"0".equals(r.getStatus())){role=r.getRoleKey();break;}
-        return obj("id",userId(user.getUserId()),"username",user.getUserName(),"name",user.getNickName(),"role",role,"role_name",ROLES.getOrDefault(role,"未授予业务角色"),"department_id",deptId(user.getDeptId()),"department",user.getDept()==null?"":user.getDept().getDeptName(),"active","0".equals(user.getStatus()));
+        return obj("id",userId(user.getUserId()),"username",user.getUserName(),"name",user.getNickName(),"role",role,"role_name",ROLES.getOrDefault(role,"未授予业务角色"),"department_id",deptId(user.getDeptId()),"department",user.getDeptId()==null||user.getDept()==null?"":Objects.toString(user.getDept().getDeptName(),""),"active","0".equals(user.getStatus()));
     }
     public JSONObject actor(){SysUser user=users.selectUserById(SecurityUtils.getUserId());check(user!=null&&"0".equals(user.getStatus())&&"0".equals(user.getDelFlag()),401,"账号已停用");return account(user);}
     List<JSONObject> accounts(){return jdbc.queryForList("select user_id from sys_user where status='0' and del_flag='0'").stream().map(r->account(users.selectUserById(((Number)r.get("user_id")).longValue()))).toList();}
