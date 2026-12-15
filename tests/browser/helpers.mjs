@@ -11,17 +11,13 @@ export function localDate(value) {
 
 export async function login(browser, baseURL, role, entry = 'admin') {
   const context = await browser.newContext({ baseURL, ignoreHTTPSErrors: true, permissions: [], viewport: entry === 'h5' ? { width: 390, height: 844 } : { width: 1920, height: 1080 } });
-  await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
   const originalClose = context.close.bind(context);
   context.close = async () => {
     const info = test.info();
-    const trace = info.outputPath(`${role}-${entry}-trace.zip`);
     for (const [index, openPage] of context.pages().entries()) {
       const screenshot = info.outputPath(`${role}-${entry}-${index}.png`);
       await openPage.screenshot({ path: screenshot, fullPage: true }).then(() => info.attach(`${role}-${entry}-${index}`, { path: screenshot, contentType: 'image/png' })).catch(() => {});
     }
-    await context.tracing.stop({ path: trace });
-    await info.attach(`${role}-${entry}-trace`, { path: trace, contentType: 'application/zip' });
     await originalClose();
   };
   const page = await context.newPage();
@@ -40,7 +36,7 @@ export async function login(browser, baseURL, role, entry = 'admin') {
 const ownerPage = scope => typeof scope.page === 'function' ? scope.page() : scope;
 export const formItem = (scope, label) => scope.locator('.el-form-item').filter({ has: ownerPage(scope).locator('.el-form-item__label', { hasText: new RegExp(`^${label}$`) }) });
 export async function select(scope, label, option) {
-  await formItem(scope, label).getByRole('combobox').click();
+  await formItem(scope, label).locator('.el-select__wrapper').click();
   await ownerPage(scope).getByRole('option', { name: option, exact: typeof option === 'string' }).last().click();
 }
 export async function field(scope, label, value) {
@@ -163,7 +159,7 @@ export async function metrics(page, values, { refresh = false } = {}) {
 }
 export async function detailCount(page, key, total) {
   await metric(page, key).click();
-  await expect(page.locator('#dmTitle')).toContainText(`${total} 条`);
+  await expect(page.locator('#dmCnt')).toHaveText(`${total} 条`);
   if (total) {
     await expect(page.locator('#dmBody tr')).toHaveCount(total);
     await expect(page.locator('#dmBody')).not.toContainText('13800009991');

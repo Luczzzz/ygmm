@@ -30,6 +30,15 @@ export default class EvidenceReporter {
       generatedAt: new Date().toISOString(),
       baseURL: process.env.ACCEPTANCE_BASE_URL || 'https://localhost:18443',
       status: result.status,
+      scenarios: Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map(letter => {
+        if ('ABCD'.includes(letter)) {
+          const main = this.entries.find(entry => entry.title.includes('A–D:'));
+          const step = main?.steps.find(step => step.title.startsWith(`${letter}:`));
+          return [letter, step?.status || 'not-run'];
+        }
+        const scenario = this.entries.find(entry => entry.title.includes(` > ${letter}:`));
+        return [letter, scenario?.status || 'not-run'];
+      })),
       tests: this.entries,
       note: 'Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used.',
     };
@@ -39,7 +48,7 @@ export default class EvidenceReporter {
     fs.writeFileSync(path.join(directory, 'acceptance.md'), [
       '# Issue #91 browser acceptance evidence', '',
       `Generated: ${evidence.generatedAt}`, `Target: ${evidence.baseURL}`, `Run status: **${result.status}**`, '',
-      evidence.note, '', '| Scenario | Actual status | Duration (ms) |', '| --- | --- | ---: |', ...rows, '', ...failures, '',
+      evidence.note, '', `A–H: ${Object.entries(evidence.scenarios).map(([key,status])=>`${key}=${status}`).join(', ')}`, '', '| Scenario | Actual status | Duration (ms) |', '| --- | --- | ---: |', ...rows, '', ...failures, '',
     ].join('\n'));
   }
 }

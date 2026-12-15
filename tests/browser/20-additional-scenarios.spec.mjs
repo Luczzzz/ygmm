@@ -82,21 +82,26 @@ test('F: non-assignee, screen and self-review attempts cannot expose or change a
   const api = await fixtureApi(request);
   const name = `${run}权限隔离`, title = `${run}权限清单`;
   const id = await fixtureTask(api, name, title);
-  await sessionsFor(browser, baseURL, [['county','county','admin'], ['other','officer3','h5'], ['officer','officer','h5'], ['screen','screen','screen'], ['sysadmin','sysadmin','admin']], async ({ county, other, officer, screen, sysadmin }) => {
+  await sessionsFor(browser, baseURL, [['county','county','admin'], ['other','officer3','h5'], ['officer','officer','h5'], ['screen','screen','screen'], ['screenAdmin','screen','admin'], ['screenH5','screen','h5'], ['sysadmin','sysadmin','admin']], async ({ county, other, officer, screen, screenAdmin, screenH5, sysadmin }) => {
     const before = await screenBaseline(screen);
     await other.goto(`/h5/tasks/${id}`);
     await expect(other.getByRole('heading', { name: '任务暂不可查看', exact: true })).toBeVisible();
-    await expect(other.getByText(name, { exact: true })).toHaveCount(0);
+    await expect(other.locator('body')).not.toContainText(name);
     await expect(other.getByRole('button', { name: '签收任务', exact: true })).toHaveCount(0);
     await other.goto(`/h5/tasks/${id}/feedback`);
     await expect(other.getByRole('alert')).toContainText(/无权|不存在/);
     await expect(other.getByRole('button', { name: '提交审核', exact: true })).toHaveCount(0);
-    await screen.goto(adminPath(`tasks/${id}`));
-    await expect(screen).not.toHaveURL(new RegExp(`/business/tasks/${id}$`));
-    await expect(screen.getByRole('button', { name: /签收任务|提交审核|通过并办结/ })).toHaveCount(0);
+    await screenAdmin.goto(adminPath(`tasks/${id}`));
+    await expect(screenAdmin).not.toHaveURL(new RegExp(`/business/tasks/${id}$`));
+    await expect(screenAdmin.locator('body')).not.toContainText(name);
+    await expect(screenAdmin.getByRole('button', { name: /签收任务|提交审核|通过并办结/ })).toHaveCount(0);
+    await screenH5.goto(`/h5/tasks/${id}/feedback`);
+    await expect(screenH5).toHaveURL(/\/h5\/profile$/);
+    await expect(screenH5.getByRole('alert')).toContainText('仅供责任民警使用');
+    await expect(screenH5.getByRole('button', { name: /签收任务|提交审核|通过并办结/ })).toHaveCount(0);
     await sysadmin.goto(adminPath(`tasks/${id}`));
     await expect(sysadmin).not.toHaveURL(new RegExp(`/business/tasks/${id}$`));
-    await expect(sysadmin.getByText(name, { exact: true })).toHaveCount(0);
+    await expect(sysadmin.locator('body')).not.toContainText(name);
     await h5Submit(officer, id, `${run}本人提交不得自审`);
     // A second UI login in the same officer context exercises the admin detail permission too.
     await officer.goto('/admin/login');
