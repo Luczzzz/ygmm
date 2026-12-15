@@ -1,0 +1,61 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T21:09:04.874Z",
+  "baseURL": "https://localhost:18443",
+  "status": "failed",
+  "scenarios": {
+    "A": "not-run",
+    "B": "not-run",
+    "C": "not-run",
+    "D": "not-run",
+    "E": "not-run",
+    "F": "not-run",
+    "G": "not-run",
+    "H": "not-run"
+  },
+  "tests": [
+    {
+      "title": "50-system-administration.spec.mjs > System administration: ordinary sysadmin manages departments, roles, dictionary and user through real RuoYi pages",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "durationMs": 24788,
+      "steps": [],
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).not.\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: not \u001b[32m/\\/login(?:[?#]|$)/\u001b[39m\nReceived string: \u001b[31m\"https://localhost:18443/admin\u001b[7m/login\u001b[27m\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    4 × locator resolved to <html class=\"nprogress-busy\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n\u001b[2m    20 × locator resolved to <html class=\" \">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n"
+      ],
+      "attachments": [
+        {
+          "name": "accept_mxp71qo2-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/accept-mxp71qo2-admin-0-6f349698d83728d69932cb47f5f106c94925e0bf.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "sysadmin-admin-0",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/sysadmin-admin-0-a840fae4b68c9a310913c9869a267145e331092a.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/test-failed-2.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}

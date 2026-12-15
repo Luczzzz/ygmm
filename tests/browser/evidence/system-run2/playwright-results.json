@@ -1,0 +1,241 @@
+{
+  "config": {
+    "argv": [
+      "/home/luc078500/.nvm/versions/node/v24.18.0/bin/node",
+      "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/browser/playwright.config.mjs",
+      "--grep",
+      "System administration:|Account lifecycle:|Embedded permissions:",
+      "--max-failures=1"
+    ],
+    "configFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/playwright.config.mjs",
+    "rootDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.mjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/html",
+          "open": "never"
+        }
+      ],
+      [
+        "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/evidence-reporter.mjs",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "50-system-administration.spec.mjs",
+      "file": "50-system-administration.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "System administration: ordinary sysadmin manages departments, roles, dictionary and user through real RuoYi pages",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24788,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).not.\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: not \u001b[32m/\\/login(?:[?#]|$)/\u001b[39m\nReceived string: \u001b[31m\"https://localhost:18443/admin\u001b[7m/login\u001b[27m\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    4 × locator resolved to <html class=\"nprogress-busy\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n\u001b[2m    20 × locator resolved to <html class=\" \">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).not.\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: not \u001b[32m/\\/login(?:[?#]|$)/\u001b[39m\nReceived string: \u001b[31m\"https://localhost:18443/admin\u001b[7m/login\u001b[27m\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    4 × locator resolved to <html class=\"nprogress-busy\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n\u001b[2m    20 × locator resolved to <html class=\" \">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n\n    at login (/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/helpers.mjs:30:31)\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/50-system-administration.spec.mjs:20:20",
+                    "location": {
+                      "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/helpers.mjs",
+                      "column": 31,
+                      "line": 30
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mhelpers.mjs:30\n\n  28 |   await page.getByRole('button', { name: entry === 'admin' ? '登 录' : entry === 'screen' ? '登录大屏' : '登录', exact: true }).click();\n  29 |   if (entry === 'screen') await expect(page.locator('#screenLogin')).toBeHidden();\n> 30 |   else await expect(page).not.toHaveURL(/\\/login(?:[?#]|$)/);\n     |                               ^\n  31 |   return { context, page };\n  32 |   } catch (error) { await context.close(); throw error; }\n  33 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/helpers.mjs",
+                        "column": 31,
+                        "line": 30
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).not.\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: not \u001b[32m/\\/login(?:[?#]|$)/\u001b[39m\nReceived string: \u001b[31m\"https://localhost:18443/admin\u001b[7m/login\u001b[27m\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveURL\" with timeout 10000ms\u001b[22m\n\u001b[2m    4 × locator resolved to <html class=\"nprogress-busy\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n\u001b[2m    20 × locator resolved to <html class=\" \">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:18443/admin/login\"\u001b[22m\n\n\n   at helpers.mjs:30\n\n  28 |   await page.getByRole('button', { name: entry === 'admin' ? '登 录' : entry === 'screen' ? '登录大屏' : '登录', exact: true }).click();\n  29 |   if (entry === 'screen') await expect(page.locator('#screenLogin')).toBeHidden();\n> 30 |   else await expect(page).not.toHaveURL(/\\/login(?:[?#]|$)/);\n     |                               ^\n  31 |   return { context, page };\n  32 |   } catch (error) { await context.close(); throw error; }\n  33 | }\n    at login (/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/helpers.mjs:30:31)\n    at /home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/50-system-administration.spec.mjs:20:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T21:08:39.067Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "accept_mxp71qo2-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/accept-mxp71qo2-admin-0-6f349698d83728d69932cb47f5f106c94925e0bf.png"
+                    },
+                    {
+                      "name": "sysadmin-admin-0",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/sysadmin-admin-0-a840fae4b68c9a310913c9869a267145e331092a.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/luc078500/projects/ygmm/.worktrees/spec-acceptance/tests/browser/helpers.mjs",
+                    "column": 31,
+                    "line": 30
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9fd3b684b1d3b8d4e114-52bedaa62a993404b986",
+          "file": "50-system-administration.spec.mjs",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "Account lifecycle: disposable officer changes password, old login fails, new login works and logout protects details",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9fd3b684b1d3b8d4e114-30509377c6c9a8854a3a",
+          "file": "50-system-administration.spec.mjs",
+          "line": 28,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "60-embedded-permissions.spec.mjs",
+      "file": "60-embedded-permissions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Embedded permissions: person-only and alert-only readers cannot see nested task/alert data; authorized audit is masked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "fcb3327566dd0d67a8f7-3938d1981a584289e90d",
+          "file": "60-embedded-permissions.spec.mjs",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-15T21:08:38.612Z",
+    "duration": 26194.507999999998,
+    "expected": 0,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
