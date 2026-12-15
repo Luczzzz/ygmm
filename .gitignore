@@ -12,6 +12,7 @@ logs/
 .env.local
 .env.*.local
 # Local demo credentials, certificates and browser artifacts
+.local-demo/
 deploy/certs/
 deploy/.env
 test-results/
