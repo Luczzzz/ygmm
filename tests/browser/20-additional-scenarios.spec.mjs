@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { workbook } from './xlsx.mjs';
-import { login, run, adminPath, createPerson, select, field, openTask, h5Submit, review, metrics, metric, detailCount, fixtureApi, fixturePerson, fixtureTask, future } from './helpers.mjs';
+import { login, run, adminPath, createPerson, select, field, openTask, h5Submit, review, metrics, metric, detailCount, fixtureApi, fixturePerson, fixtureTask, future, adminStatus } from './helpers.mjs';
 
 async function sessionsFor(browser, baseURL, roles, body) {
   const sessions = [];
@@ -82,21 +82,26 @@ test('F: non-assignee, screen and self-review attempts cannot expose or change a
   const api = await fixtureApi(request);
   const name = `${run}权限隔离`, title = `${run}权限清单`;
   const id = await fixtureTask(api, name, title);
-  await sessionsFor(browser, baseURL, [['county','county','admin'], ['other','officer3','h5'], ['officer','officer','h5'], ['screen','screen','screen'], ['sysadmin','sysadmin','admin']], async ({ county, other, officer, screen, sysadmin }) => {
+  await sessionsFor(browser, baseURL, [['county','county','admin'], ['other','officer3','h5'], ['officer','officer','h5'], ['screen','screen','screen'], ['screenAdmin','screen','admin'], ['screenH5','screen','h5'], ['sysadmin','sysadmin','admin']], async ({ county, other, officer, screen, screenAdmin, screenH5, sysadmin }) => {
     const before = await screenBaseline(screen);
     await other.goto(`/h5/tasks/${id}`);
     await expect(other.getByRole('heading', { name: '任务暂不可查看', exact: true })).toBeVisible();
-    await expect(other.getByText(name, { exact: true })).toHaveCount(0);
+    await expect(other.locator('body')).not.toContainText(name);
     await expect(other.getByRole('button', { name: '签收任务', exact: true })).toHaveCount(0);
     await other.goto(`/h5/tasks/${id}/feedback`);
     await expect(other.getByRole('alert')).toContainText(/无权|不存在/);
     await expect(other.getByRole('button', { name: '提交审核', exact: true })).toHaveCount(0);
-    await screen.goto(adminPath(`tasks/${id}`));
-    await expect(screen).not.toHaveURL(new RegExp(`/business/tasks/${id}$`));
-    await expect(screen.getByRole('button', { name: /签收任务|提交审核|通过并办结/ })).toHaveCount(0);
+    await screenAdmin.goto(adminPath(`tasks/${id}`));
+    await expect(screenAdmin).not.toHaveURL(new RegExp(`/business/tasks/${id}$`));
+    await expect(screenAdmin.locator('body')).not.toContainText(name);
+    await expect(screenAdmin.getByRole('button', { name: /签收任务|提交审核|通过并办结/ })).toHaveCount(0);
+    await screenH5.goto(`/h5/tasks/${id}/feedback`);
+    await expect(screenH5).toHaveURL(/\/h5\/profile$/);
+    await expect(screenH5.getByRole('alert')).toContainText('仅供责任民警使用');
+    await expect(screenH5.getByRole('button', { name: /签收任务|提交审核|通过并办结/ })).toHaveCount(0);
     await sysadmin.goto(adminPath(`tasks/${id}`));
     await expect(sysadmin).not.toHaveURL(new RegExp(`/business/tasks/${id}$`));
-    await expect(sysadmin.getByText(name, { exact: true })).toHaveCount(0);
+    await expect(sysadmin.locator('body')).not.toContainText(name);
     await h5Submit(officer, id, `${run}本人提交不得自审`);
     // A second UI login in the same officer context exercises the admin detail permission too.
     await officer.goto('/admin/login');
@@ -105,11 +110,11 @@ test('F: non-assignee, screen and self-review attempts cannot expose or change a
     await officer.getByRole('button', { name: '登 录', exact: true }).click();
     await expect(officer).not.toHaveURL(/\/login/);
     await officer.goto(adminPath(`tasks/${id}`));
-    await expect(officer.getByText('待审核', { exact: true })).toBeVisible();
+    await expect(adminStatus(officer, '待审核')).toBeVisible();
     await expect(officer.getByRole('button', { name: '通过并办结', exact: true })).toHaveCount(0);
     await expect(officer.getByRole('button', { name: '退回补充', exact: true })).toHaveCount(0);
     await county.goto(adminPath(`tasks/${id}`));
-    await expect(county.getByText('待审核', { exact: true })).toBeVisible();
+    await expect(adminStatus(county, '待审核')).toBeVisible();
     await expect(county.getByRole('heading', { name: /第 \d+ 次反馈/ })).toHaveCount(1);
     await screen.goto('/screen/');
     await screen.locator('#screenAll').click();
@@ -130,7 +135,7 @@ test('G: transferred task remains in department, old assignee loses access; only
     await openTask(station, lateName, lateTitle);
     await select(station, '责任民警', /\(officer\)$/);
     await station.getByRole('button', { name: '确认分配', exact: true }).click();
-    await expect(station.getByText('待签收', { exact: true })).toBeVisible();
+    await expect(adminStatus(station, '待签收')).toBeVisible();
     await old.goto(`/h5/tasks/${late}`);
     await expect(old.getByRole('button', { name: '签收任务', exact: true })).toBeVisible();
     await h5Submit(old, timely, `${run}截止前首次反馈`);
@@ -138,7 +143,7 @@ test('G: transferred task remains in department, old assignee loses access; only
     await select(station, '责任民警', /\(officer3\)$/);
     await field(station, '转派原因', `${run}虚构排班调整`);
     await station.getByRole('button', { name: '确认转派', exact: true }).click();
-    await expect(station.getByText('待签收', { exact: true })).toBeVisible();
+    await expect(adminStatus(station, '待签收')).toBeVisible();
     await expect(station.getByText(`原因：${run}虚构排班调整`, { exact: false })).toBeVisible();
     await old.reload();
     await expect(old.getByRole('heading', { name: '任务暂不可查看', exact: true })).toBeVisible();
@@ -151,10 +156,10 @@ test('G: transferred task remains in department, old assignee loses access; only
     await review(county, timely);
     await expect(county.getByText('首次反馈逾期（保留记录，仍可办理）', { exact: true })).toHaveCount(0);
     await next.goto('/h5/tasks');
-    await next.getByLabel('任务标记', { exact: true }).selectOption('overdue');
+    await next.getByRole('combobox', { name: '任务标记', exact: true }).selectOption('overdue');
     await expect(next.getByRole('link').filter({ hasText: lateName })).toBeVisible();
     await old.goto('/h5/tasks');
-    await old.getByLabel('任务标记', { exact: true }).selectOption('overdue');
+    await old.getByRole('combobox', { name: '任务标记', exact: true }).selectOption('overdue');
     await expect(old.getByRole('link').filter({ hasText: timelyName })).toHaveCount(0);
   });
 });

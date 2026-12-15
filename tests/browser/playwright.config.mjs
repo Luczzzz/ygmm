@@ -18,6 +18,8 @@ export default defineConfig({
   use: {
     baseURL: process.env.ACCEPTANCE_BASE_URL || 'https://localhost:18443',
     ignoreHTTPSErrors: true,
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
     browserName: 'chromium',
     launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
