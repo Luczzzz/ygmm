@@ -1,0 +1,352 @@
+{
+  "issue": 91,
+  "generatedAt": "2026-12-15T21:24:44.960Z",
+  "baseURL": "https://localhost:18443",
+  "status": "passed",
+  "scenarios": {
+    "A": "passed",
+    "B": "passed",
+    "C": "passed",
+    "D": "passed",
+    "E": "passed",
+    "F": "passed",
+    "G": "passed",
+    "H": "passed"
+  },
+  "tests": [
+    {
+      "title": "00-entrypoints.spec.mjs > admin: deployed HTTPS entry shows demonstration identity and supports refresh",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 945,
+      "steps": [],
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "title": "00-entrypoints.spec.mjs > h5: deployed HTTPS entry shows demonstration identity and supports refresh",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 443,
+      "steps": [],
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "title": "00-entrypoints.spec.mjs > screen: deployed HTTPS entry shows demonstration identity and supports refresh",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 575,
+      "steps": [],
+      "errors": [],
+      "attachments": []
+    },
+    {
+      "title": "10-main-flow.spec.mjs > A–D: station warning list and direct visit update the same screen after review",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 134290,
+      "steps": [
+        {
+          "title": "Fresh demo baseline: no warnings, pending backlog, visits or officer tasks",
+          "status": "passed",
+          "durationMs": 1216
+        },
+        {
+          "title": "A: county verifies two current-year warnings and dispatches one station list plus one direct visit",
+          "status": "passed",
+          "durationMs": 32522
+        },
+        {
+          "title": "B: five required fields; feedback without geolocation is pending, one approval and one return produce 50%",
+          "status": "passed",
+          "durationMs": 26945
+        },
+        {
+          "title": "C: returned feedback gets a second version; completed sibling and totals remain stable under repeated review attempt",
+          "status": "passed",
+          "durationMs": 29929
+        },
+        {
+          "title": "D: county approves direct visit, screen adds one visit and warnings stay at two",
+          "status": "passed",
+          "durationMs": 30799
+        }
+      ],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "officer2-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer2-h5-0-595f0b2a604d53dce5eae72da9a3945baa217c5e.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer3-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer3-h5-0-a42771fd0e8db23bbaf34efdd130019951aac868.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/county-admin-0-9d92df923b3a9d079974f9a571c992d9a6c60024.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/officer-h5-0-2e3b14aff213b916494225241039d521bd8818f6.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "station-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/station-admin-0-0c6ba2db1c81e80f0d27dabfd0afa000e98dae8a.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/10-main-flow-A–D-station-w-5a365-he-same-screen-after-review/attachments/screen-screen-0-d095846f9712940186444893d931fb378c540d80.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "20-additional-scenarios.spec.mjs > E: multi-topic person counts once per scope; duplicate XLSX reports line and preserves original",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 13099,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-E--e67a2-line-and-preserves-original/attachments/county-admin-0-03bd4c89c6c647722e29e91ab260547a9506432a.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-E--e67a2-line-and-preserves-original/attachments/screen-screen-0-d27b291454e50e2375d05caf4d8e774e7bbf90ef.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "20-additional-scenarios.spec.mjs > F: non-assignee, screen and self-review attempts cannot expose or change another task",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 14078,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "screen-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/screen-admin-0-be6cd5718fee3b1a92e89e9b3c51232e862ab64b.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screen-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/screen-h5-0-d3f5f90e929f38cd4a41c8a5b994e02bce9ee54a.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer3-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/officer3-h5-0-63ef7859f5a4aa187725fab7e598c91efe8d9cc5.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "sysadmin-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/sysadmin-admin-0-42bfee8e7629f267e5b42cda3944caabb49a34a3.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/county-admin-0-a9c52490f63bc7e0fb504979b3f9c5451c058e63.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/officer-h5-0-90465d04a54cb11f6a056bbe3a6b25dc6aed0968.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-F--f05b2-pose-or-change-another-task/attachments/screen-screen-0-cb8b306a3595fc405c57fdf5791d34654f983c9e.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "20-additional-scenarios.spec.mjs > G: transferred task remains in department, old assignee loses access; only late first submission is overdue",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 52087,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "officer3-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/officer3-h5-0-c7226238af933bf682f34f2f9d0a182aa52ba128.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/county-admin-0-250905567e6bdf947c15b43e2b865cef21a13eac.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "officer-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/officer-h5-0-4adc2f0cddc05fb0adab6258b93566697bb4acc6.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "station-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-G--1498e-first-submission-is-overdue/attachments/station-admin-0-3030b469cfad840c4b1e3d5db215250ff51a6998.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "20-additional-scenarios.spec.mjs > H: last-year backlog adds pending only; duplicate and invalid warnings do not affect annual metrics",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 36722,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/county-admin-0-7c0e403d49f48c15ef053f10b06f05f95e70f745.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/20-additional-scenarios-H--fdfa4-o-not-affect-annual-metrics/attachments/screen-screen-0-6edacef7ad079081ed3c8a90d43103e4f309ff2b.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "30-screen-resilience.spec.mjs > Screen: 24h map/feed and rolling 60m differ; missing integration and offline refresh do not become zero",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 32170,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "screen-screen-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/30-screen-resilience-Scree-d2238--refresh-do-not-become-zero/attachments/screen-screen-0-cf8909b296bdf627f50b366f905d4624c7a9cd34.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs > Profile protection: masked notes survive unrelated edits, explicit clear removes them, manual duplicates never overwrite",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 11114,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/40-review-regressions-Prof-5b0ec--duplicates-never-overwrite/attachments/county-admin-0-be81d15a83c876fd0b9466a1144ff2aeff9282e8.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "40-review-regressions.spec.mjs > H5: list selector includes the older assigned list beyond the first 200 tasks",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 2696,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "officer2-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/40-review-regressions-H5-l-37238--beyond-the-first-200-tasks/attachments/officer2-h5-0-a6ab15f0446b77e92634bb7675ed24d3b8950790.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "50-system-administration.spec.mjs > System administration: ordinary sysadmin manages departments, roles, dictionary and user through real RuoYi pages",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 19823,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "accept_mxp7lqen-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/accept-mxp7lqen-admin-0-247f604f6ac1d2fa003256a1a1ef822520448917.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "sysadmin-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/50-system-administration-S-a1260-er-through-real-RuoYi-pages/attachments/sysadmin-admin-0-a9ee591c77d462d989c74afadcc6d200f678766b.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "50-system-administration.spec.mjs > Account lifecycle: disposable officer changes password, old login fails, new login works and logout protects details",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 2076,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "pwd_mxp7m56l-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/50-system-administration-A-4fac2-and-logout-protects-details/attachments/pwd-mxp7m56l-h5-0-ba5fb6adf47e486eec465160204eb83cf9a65410.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "55-null-department.spec.mjs > Optional department: a legitimate unassigned account does not break login or county business",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 3242,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "nodept_mxp7m6s8-h5-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/55-null-department-Optiona-224cd-ak-login-or-county-business/attachments/nodept-mxp7m6s8-h5-0-d304758db9bd17e95ccd933d58f1d48765ac01ad.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/55-null-department-Optiona-224cd-ak-login-or-county-business/attachments/county-admin-0-42f1938fea04d6aa210d5c63866406cb4cee0a13.png",
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "title": "60-embedded-permissions.spec.mjs > Embedded permissions: person-only and alert-only readers cannot see nested task/alert data; authorized audit is masked",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "durationMs": 7387,
+      "steps": [],
+      "errors": [],
+      "attachments": [
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/60-embedded-permissions-Em-064f5--authorized-audit-is-masked/attachments/county-admin-0-bf7d4f1d343aa4cb821c9ce1790fa35aa9275f75.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/60-embedded-permissions-Em-064f5--authorized-audit-is-masked/attachments/county-admin-0-bf7d4f1d343aa4cb821c9ce1790fa35aa9275f75.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "county-admin-0",
+          "path": "/home/luc078500/projects/ygmm/tests/browser/artifacts/results/60-embedded-permissions-Em-064f5--authorized-audit-is-masked/attachments/county-admin-0-bf7d4f1d343aa4cb821c9ce1790fa35aa9275f75.png",
+          "contentType": "image/png"
+        }
+      ]
+    }
+  ],
+  "note": "Only status=passed means executed successfully. Skipped/interrupted/not-run are not acceptance passes. No API business responses are mocked and no database assertions are used."
+}

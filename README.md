@@ -82,7 +82,8 @@ reset 保留 `.env`、TLS、镜像和旧 Python 数据库；重置后关闭旧�
 ## 验收证据与交付边界
 
 - [浏览器验收说明](tests/browser/README.md)：真实 Java/MySQL/Redis/HTTPS 环境，[A–D 主流程源](tests/browser/10-main-flow.spec.mjs)、[E–H 源](tests/browser/20-additional-scenarios.spec.mjs) 与 [大屏补充](tests/browser/30-screen-resilience.spec.mjs)；每个角色独立会话，不 mock 业务响应。
-- [首次 RED 报告](tests/browser/evidence/initial-red.md) / [JSON](tests/browser/evidence/initial-red.json)：当时入口连接被拒绝，不是业务通过记录。
+- **最终单次验收：15/15 通过，5.5 分钟，无跳过或重试。** 从清空的虚构数据卷运行，包含 A–H、系统管理、账号生命周期、权限/审计及回归。见 [最终报告](tests/browser/evidence/final/acceptance.md)、[Playwright JSON](tests/browser/evidence/final/playwright.json) 和 [证据索引](tests/browser/evidence/README.md)。
+- [首次 RED 报告](tests/browser/evidence/initial-red.md) / [JSON](tests/browser/evidence/initial-red.json)：保留早期入口连接被拒绝记录，不是业务通过记录。
 - 后续执行会生成 `tests/browser/artifacts/acceptance.md`、`acceptance.json`、`results.json`、HTML 报告与截图/trace（该目录不入 Git，需由验收执行者另行保存）。以已报告的实际执行结果为准，失败、跳过、中断或未执行不能算通过；打包脚本的 `-DskipTests` 也不代表测试通过。
 
-当前交付方式是**本机隔离虚构数据栈**，不是生产部署。**没有部署云端；云部署及复验等待另行授权**，不能因本地交付而声称已上线。A–H 与浏览器证据由集成验收持续生成，在最终报告到齐前不作全部通过或关闭 #91 的声明。第三方框架、离线大屏库、镜像及待核实的原型授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+当前交付方式是**本机隔离虚构数据栈**，不是生产部署。**没有部署云端；云部署及复验等待另行授权**，不能因本地验收通过而声称已上线。第三方框架、离线大屏库、镜像及待核实的原型授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
