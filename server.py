@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
+import task_service
 
 ROOT = Path(__file__).parent
 DB_PATH = Path(os.environ.get('YGMM_DB', ROOT / 'data' / 'demo.sqlite3'))
@@ -35,6 +36,7 @@ def initialize():
    CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT,actor_id TEXT NOT NULL,action TEXT NOT NULL,target_type TEXT NOT NULL,target_id TEXT NOT NULL,result TEXT NOT NULL,created_at TEXT NOT NULL);
    CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,account_id TEXT NOT NULL REFERENCES accounts(id),expires_at INTEGER NOT NULL);
   ''')
+  task_service.initialize(db)
   if db.execute('SELECT COUNT(*) FROM departments').fetchone()[0]: return
   depts=[('county','松阳县公安局',None),('station_a','城关派出所','county'),('station_b','西屏派出所','county')]
   db.executemany('INSERT INTO departments VALUES(?,?,?)',depts)
@@ -44,6 +46,15 @@ def initialize():
   sample=[('p-1001','林小禾',2011,'女','13800000001','城关镇','station_a','officer-user',['防性侵'],['重点关注'],'虚构演示档案'),('p-1002','周予安',2010,'男','13800000002','西屏街道','station_b',None,['防犯罪','其他'],['一般关注','需走访'],'虚构演示档案')]
   for pid,name,year,gender,phone,area,dept,officer,topics,cats,notes in sample:
    db.execute('INSERT INTO persons VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(pid,name,year,gender,phone,area,dept,officer,json.dumps(topics,ensure_ascii=False),json.dumps(cats,ensure_ascii=False),notes,1,now(),now()))
+
+def initialize_task_accounts():
+ # Additional synthetic assignees make both seeded jurisdictions dispatchable,
+ # including when upgrading a pre-existing T01 database.
+ with connect() as db:
+  for aid,username,name,dept in [('officer-b-user','officer2','西屏责任民警','station_b'),('officer-peer-user','officer3','城关协办民警','station_a')]:
+   if not db.execute('SELECT 1 FROM accounts WHERE username=?',(username,)).fetchone():
+    salt=secrets.token_hex(16)
+    db.execute('INSERT INTO accounts VALUES(?,?,?,?,?,?,?,1)',(aid,username,name,'officer',dept,digest(DEMO_PASSWORD,salt),salt))
 
 def safe_account(row):
  return {'id':row['id'],'username':row['username'],'name':row['name'],'role':row['role'],'role_name':ROLES[row['role']],'department_id':row['department_id'],'department':row['department_name'],'active':bool(row['active'])}
@@ -64,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
   if n>2_000_000: raise ValueError('请求内容过大')
   return self.rfile.read(n)
  def json_body(self): return json.loads(self.body() or b'{}')
- def path(self): return urlparse(self.path).path
+ def request_path(self): return urlparse(self.path).path
  def auth(self):
   token=self.headers.get('Authorization','').removeprefix('Bearer ').strip()
   if not token: return None
@@ -75,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
   with connect() as db: db.execute('INSERT INTO audit(actor_id,action,target_type,target_id,result,created_at) VALUES(?,?,?,?,?,?)',(actor,action,kind,target,result,now()))
  def fail(self,status,message): self.send(status,{'code':status,'message':message})
  def do_GET(self):
-  path=self.path()
+  path=self.request_path()
   if path in ('/','/admin/','/h5/','/screen/'):
    page={'/':'admin','/admin/':'admin','/h5/':'h5','/screen/':'screen'}[path]
    return self.send(200,(ROOT/'web'/'index.html').read_bytes().replace(b'__ENTRY__',page.encode()),'text/html; charset=utf-8')
@@ -86,6 +97,7 @@ class Handler(BaseHTTPRequestHandler):
   if path=='/api/health': return self.send(200,{'ok':True,'environment':'演示环境'})
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.task_request(user,'GET',path): return
   with connect() as db:
    if path=='/api/me': return self.send(200,{'account':safe_account(user),'environment':'演示环境'})
    if path=='/api/departments':
@@ -100,7 +112,7 @@ class Handler(BaseHTTPRequestHandler):
     query=parse_qs(urlparse(self.path).query).get('q',[''])[0].strip().lower()
     sql='SELECT p.*,a.name officer_name FROM persons p LEFT JOIN accounts a ON a.id=p.officer_id WHERE p.active=1'; args=[]
     if user['role']=='station_lead': sql+=' AND p.department_id=?'; args.append(user['department_id'])
-    elif user['role']=='officer': sql+=' AND p.officer_id=?'; args.append(user['id'])
+    elif user['role']=='officer': sql+=' AND (p.officer_id=? OR EXISTS(SELECT 1 FROM tasks t WHERE t.person_id=p.id AND t.officer_id=?))'; args.extend([user['id'],user['id']])
     if query: sql+=' AND (lower(p.name) LIKE ? OR p.home_area LIKE ?)'; args += [f'%{query}%',f'%{query}%']
     rows=db.execute(sql+' ORDER BY p.name',args).fetchall(); self.audit(user['id'],'list','person','*')
     return self.send(200,[person_json(r,user['role'] in ('county_admin','system_admin')) for r in rows])
@@ -122,10 +134,27 @@ class Handler(BaseHTTPRequestHandler):
     count=db.execute('SELECT COUNT(DISTINCT id) FROM persons WHERE active=1').fetchone()[0]
     return self.send(200,{'people':count,'topics':{t:db.execute('SELECT COUNT(*) FROM persons WHERE active=1 AND topics LIKE ?',('%'+t+'%',)).fetchone()[0] for t in TOPICS},'alerts':'暂未接入','tasks':'暂未接入','environment':'演示环境'})
   return self.fail(404,'未找到')
+ def task_request(self,user,method,path):
+  if not (path in ('/api/task-lists','/api/tasks','/api/dictionaries','/api/task-officers') or path.startswith('/api/tasks/')): return False
+  try:
+   data=self.json_body() if method=='POST' else None
+   if data is not None and not isinstance(data,dict): raise task_service.TaskError(400,'请求须为 JSON 对象')
+   with connect() as db:
+    # Serialize state checks with their writes, feedback versions, history and audit.
+    db.execute('BEGIN IMMEDIATE')
+    result=task_service.route(db,user,method,path,data,parse_qs(urlparse(self.path).query))
+   if result is None: self.fail(404,'未找到')
+   else: self.send(200,result)
+  except task_service.TaskError as exc: self.fail(exc.status,exc.message)
+  except (ValueError,TypeError) as exc: self.fail(400,str(exc) or '请求数据无效')
+  except sqlite3.IntegrityError: self.fail(409,'记录已变化或重复操作，请刷新后重试')
+  return True
  def can_access_person(self,user,row):
-  return user['role'] in ('system_admin','county_admin') or (user['role']=='station_lead' and row['department_id']==user['department_id']) or (user['role']=='officer' and row['officer_id']==user['id'])
+  return user['role'] in ('system_admin','county_admin') or (user['role']=='station_lead' and row['department_id']==user['department_id']) or (user['role']=='officer' and (row['officer_id']==user['id'] or self.has_person_task(user,row['id'])))
+ def has_person_task(self,user,pid):
+  with connect() as db: return bool(db.execute('SELECT 1 FROM tasks WHERE person_id=? AND officer_id=?',(pid,user['id'])).fetchone())
  def do_POST(self):
-  path=self.path()
+  path=self.request_path()
   try:
    if path=='/api/login':
     data=self.json_body(); username=str(data.get('username','')); password=str(data.get('password',''))
@@ -136,6 +165,7 @@ class Handler(BaseHTTPRequestHandler):
      return self.send(200,{'token':token,'account':safe_account(row),'environment':'演示环境'})
    user=self.auth()
    if not user: return self.fail(401,'请先登录')
+   if self.task_request(user,'POST',path): return
    if path=='/api/logout':
     token=self.headers.get('Authorization','').removeprefix('Bearer ').strip()
     with connect() as db: db.execute('DELETE FROM sessions WHERE token_hash=?',(hashlib.sha256(token.encode()).hexdigest(),))
@@ -151,6 +181,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_PUT(self):
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.task_request(user,'PUT',self.request_path()): return
   parts=self.path.split('/')
   if len(parts)==4 and parts[:3]==['','api','persons']:
    if user['role']!='county_admin': return self.fail(403,'仅县局业务管理员可维护档案')
@@ -167,6 +198,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_DELETE(self):
   user=self.auth()
   if not user: return self.fail(401,'请先登录')
+  if self.task_request(user,'DELETE',self.request_path()): return
   parts=self.path.split('/')
   if len(parts)==4 and parts[:3]==['','api','persons']:
    if user['role']!='county_admin': return self.fail(403,'仅县局业务管理员可维护档案')
@@ -229,7 +261,7 @@ class Handler(BaseHTTPRequestHandler):
   return self.send(200,{'id':batch,'total':len(reports),'created':created,'skipped':skipped,'rows':reports})
 
 def main():
- initialize(); host=os.environ.get('YGMM_HOST','127.0.0.1'); port=int(os.environ.get('PORT','8000'))
+ initialize(); initialize_task_accounts(); host=os.environ.get('YGMM_HOST','127.0.0.1'); port=int(os.environ.get('PORT','8000'))
  print(f'阳光沐苗演示服务运行于 http://{host}:{port} （虚构数据）')
  ThreadingHTTPServer((host,port),Handler).serve_forever()
 if __name__=='__main__': main()
